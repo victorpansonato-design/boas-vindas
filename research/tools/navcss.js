@@ -1,0 +1,1 @@
+(() => { const out=[]; for(const sh of document.styleSheets){ try{ for(const r of sh.cssRules){ const t=r.cssText; if(/d2l-navigation-s|d2l-labs-navigation|d2l-page-main|d2l-max-width|d2l-homepage|d2l-widget|d2l-tile|d2l-course-banner|d2l-page-title|d2l-heading|homepage-col|d2l-box-layout|d2l-box/.test(t)) out.push(t); } }catch(e){} } return out.join('\n'); })()

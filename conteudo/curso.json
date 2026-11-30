@@ -1,0 +1,295 @@
+{
+  "curso": {
+    "nome": "Boas-vindas",
+    "codigo": "BOAS-VINDAS.{MODALIDADE}.2027.1",
+    "titulo": "Sua jornada começa aqui",
+    "subtitulo": "Conheça o UniAnchieta e prepare-se para os primeiros passos.",
+    "inicioAulas": "2027-02-01",
+    "banner": "_compartilhado/img/banner-curso.webp",
+    "widgetModulos": "Minha Jornada",
+    "navbar": [
+      "Conquistas",
+      "Grupos",
+      "Notas",
+      "Pessoas",
+      "Progresso da Classe"
+    ]
+  },
+  "avisos": [
+    {
+      "id": "a1",
+      "titulo": "Bem-vindo(a) ao UniAnchieta!",
+      "data": "2026-11-26T09:00:00-03:00",
+      "html": "<p>Comece pela <strong>Unidade 1</strong>. As próximas unidades são liberadas conforme você avança.</p><p>O primeiro <strong>Sábado ao vivo</strong> é dia <strong>28/11</strong>. Veja a programação na Unidade 2.</p>",
+      "imagem": "_compartilhado/img/aviso-boas-vindas.webp"
+    }
+  ],
+  "unidades": [
+    {
+      "id": "u1",
+      "numero": 1,
+      "titulo": "Bem-vindo(a) ao UniAnchieta",
+      "descricao": "Vídeo da coordenadora geral e como funciona sua modalidade",
+      "capa": "_compartilhado/img/capa-u1.webp",
+      "liberacao": {
+        "tipo": "imediata"
+      },
+      "topicos": [
+        {
+          "id": "u1t1",
+          "titulo": "Mensagem da coordenadora geral",
+          "tipo": "video",
+          "arquivo": "u1-bem-vindo/01-mensagem-coordenadora.html"
+        },
+        {
+          "id": "u1t2",
+          "titulo": "Seu caminho até a primeira aula",
+          "tipo": "html",
+          "arquivo": "u1-bem-vindo/02-seu-caminho.html"
+        },
+        {
+          "id": "u1t3",
+          "titulo": "Sua modalidade em 1 minuto",
+          "tipo": "video",
+          "arquivo": "u1-bem-vindo/03-video-modalidade-presencial.html",
+          "modalidade": "presencial"
+        },
+        {
+          "id": "u1t3",
+          "titulo": "Sua modalidade em 1 minuto",
+          "tipo": "video",
+          "arquivo": "u1-bem-vindo/03-video-modalidade-hibrido.html",
+          "modalidade": "hibrido"
+        },
+        {
+          "id": "u1t3",
+          "titulo": "Sua modalidade em 1 minuto",
+          "tipo": "video",
+          "arquivo": "u1-bem-vindo/03-video-modalidade-ead.html",
+          "modalidade": "ead"
+        },
+        {
+          "id": "u1t4",
+          "titulo": "Como funciona sua modalidade",
+          "tipo": "html",
+          "arquivo": "u1-bem-vindo/04-modalidade-presencial.html",
+          "modalidade": "presencial"
+        },
+        {
+          "id": "u1t4",
+          "titulo": "Como funciona sua modalidade",
+          "tipo": "html",
+          "arquivo": "u1-bem-vindo/04-modalidade-hibrido.html",
+          "modalidade": "hibrido"
+        },
+        {
+          "id": "u1t4",
+          "titulo": "Como funciona sua modalidade",
+          "tipo": "html",
+          "arquivo": "u1-bem-vindo/04-modalidade-ead.html",
+          "modalidade": "ead"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "numero": 2,
+      "titulo": "Sábados ao vivo",
+      "descricao": "Encontros com especialistas pelo Google Meet",
+      "capa": "_compartilhado/img/capa-u2.webp",
+      "liberacao": {
+        "tipo": "imediata",
+        "rotulo": "Estreia em 28/11"
+      },
+      "topicos": [
+        {
+          "id": "u2t1",
+          "titulo": "Programação dos sábados",
+          "tipo": "html",
+          "arquivo": "u2-sabados-ao-vivo/01-programacao.html"
+        },
+        {
+          "id": "u2t2",
+          "titulo": "Como entrar no Google Meet",
+          "tipo": "html",
+          "arquivo": "u2-sabados-ao-vivo/02-como-entrar-no-meet.html"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "numero": 3,
+      "titulo": "Quem já passou por aqui",
+      "descricao": "Veteranos contam como foi o começo",
+      "capa": "_compartilhado/img/capa-u3.webp",
+      "liberacao": {
+        "tipo": "conclusao",
+        "unidade": "u1",
+        "rotulo": "Liberada ao concluir a Unidade 1"
+      },
+      "topicos": [
+        {
+          "id": "u3t1",
+          "titulo": "Trabalhar e estudar",
+          "tipo": "video",
+          "arquivo": "u3-quem-ja-passou/01-trabalhar-e-estudar.html"
+        },
+        {
+          "id": "u3t2",
+          "titulo": "O começo de uma nova rotina",
+          "tipo": "video",
+          "arquivo": "u3-quem-ja-passou/02-nova-rotina.html"
+        },
+        {
+          "id": "u3t3",
+          "titulo": "A primeira pessoa da família",
+          "tipo": "video",
+          "arquivo": "u3-quem-ja-passou/03-primeira-da-familia.html"
+        },
+        {
+          "id": "u3t4",
+          "titulo": "Encontrando minha turma",
+          "tipo": "video",
+          "arquivo": "u3-quem-ja-passou/04-encontrando-minha-turma.html"
+        },
+        {
+          "id": "u3t5",
+          "titulo": "O que os veteranos ensinam",
+          "tipo": "html",
+          "arquivo": "u3-quem-ja-passou/05-o-que-os-veteranos-ensinam.html"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "numero": 4,
+      "titulo": "Seu financeiro sem surpresas",
+      "descricao": "Boletos, descontos, reajuste e atendimento",
+      "capa": "_compartilhado/img/capa-u4.webp",
+      "liberacao": {
+        "tipo": "conclusao",
+        "unidade": "u3",
+        "rotulo": "Liberada ao concluir a Unidade 3"
+      },
+      "topicos": [
+        {
+          "id": "u4t1",
+          "titulo": "Seu financeiro em 1 minuto",
+          "tipo": "html",
+          "arquivo": "u4-financeiro/01-financeiro-em-1-minuto.html"
+        },
+        {
+          "id": "u4t2",
+          "titulo": "Como pagar seu boleto",
+          "tipo": "html",
+          "arquivo": "u4-financeiro/02-como-pagar.html"
+        },
+        {
+          "id": "u4t3",
+          "titulo": "Precisa conversar sobre um pagamento?",
+          "tipo": "html",
+          "arquivo": "u4-financeiro/03-negociacao.html"
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "numero": 5,
+      "titulo": "Onde pedir ajuda",
+      "descricao": "Assistente Virtual, casos específicos e o app",
+      "capa": "_compartilhado/img/capa-u5.webp",
+      "liberacao": {
+        "tipo": "conclusao",
+        "unidade": "u4",
+        "rotulo": "Liberada ao concluir a Unidade 4"
+      },
+      "topicos": [
+        {
+          "id": "u5t1",
+          "titulo": "Encontre o canal certo",
+          "tipo": "html",
+          "arquivo": "u5-ajuda/01-canal-certo.html"
+        },
+        {
+          "id": "u5t2",
+          "titulo": "Tenha o app no celular",
+          "tipo": "html",
+          "arquivo": "u5-ajuda/02-app-grupo-anchieta.html"
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "numero": 6,
+      "titulo": "Seus benefícios",
+      "descricao": "Documentos, descontos, cursos e Prática Extensionista",
+      "capa": "_compartilhado/img/capa-u6.webp",
+      "liberacao": {
+        "tipo": "conclusao",
+        "unidade": "u5",
+        "rotulo": "Liberada ao concluir a Unidade 5"
+      },
+      "topicos": [
+        {
+          "id": "u6t1",
+          "titulo": "Seus documentos e a carteirinha",
+          "tipo": "html",
+          "arquivo": "u6-beneficios/01-documentos.html"
+        },
+        {
+          "id": "u6t2",
+          "titulo": "Descontos e ferramentas",
+          "tipo": "html",
+          "arquivo": "u6-beneficios/02-descontos.html"
+        },
+        {
+          "id": "u6t3",
+          "titulo": "Cursos gratuitos e horas complementares",
+          "tipo": "html",
+          "arquivo": "u6-beneficios/03-cursos-e-horas.html"
+        },
+        {
+          "id": "u6t4",
+          "titulo": "O que é a Prática Extensionista",
+          "tipo": "video",
+          "arquivo": "u6-beneficios/04-video-pratica-extensionista.html"
+        },
+        {
+          "id": "u6t5",
+          "titulo": "Prática Extensionista",
+          "tipo": "html",
+          "arquivo": "u6-beneficios/05-pratica-extensionista.html"
+        }
+      ]
+    }
+  ],
+  "conquista": {
+    "titulo": "Calouro(a) pronto(a)",
+    "descricao": "Você concluiu todas as unidades do Boas-vindas.",
+    "imagem": "_compartilhado/img/conquista-calouro.webp"
+  },
+  "modalidades": [
+    {
+      "id": "presencial",
+      "nome": "Presencial",
+      "curso": "Boas-vindas · Presencial",
+      "codigo": "BOAS-VINDAS.PRESENCIAL.2027.1",
+      "imagem": "_compartilhado/img/curso-presencial.webp",
+      "banner": "_compartilhado/img/curso-presencial-banner.webp"
+    },
+    {
+      "id": "hibrido",
+      "nome": "Híbrido",
+      "curso": "Boas-vindas · Híbrido",
+      "codigo": "BOAS-VINDAS.HIBRIDO.2027.21",
+      "imagem": "_compartilhado/img/curso-hibrido.webp"
+    },
+    {
+      "id": "ead",
+      "nome": "EAD",
+      "curso": "Boas-vindas · EAD",
+      "codigo": "BOAS-VINDAS.EAD.2027.71",
+      "imagem": "_compartilhado/img/curso-ead.webp"
+    }
+  ]
+}

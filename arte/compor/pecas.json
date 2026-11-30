@@ -1,0 +1,308 @@
+{
+  "_leia": "Cada peça final sai de uma plate (foto gerada pelo Codex em arte/plates/<plate>.png). 'foco' = ponto de interesse da plate, de 0 a 1 (x, y), usado nos recortes.",
+  "pecas": [
+    {
+      "saida": "banner-curso",
+      "modelo": "banner",
+      "plate": "p01-banner-chegada-b",
+      "foco": [
+        0.62,
+        0.5
+      ]
+    },
+    {
+      "saida": "capa-u1",
+      "modelo": "capa",
+      "plate": "p02-u1-chegada-b",
+      "numero": 1,
+      "foco": [
+        0.5,
+        0.42
+      ]
+    },
+    {
+      "saida": "capa-u2",
+      "modelo": "capa",
+      "plate": "p03-u2-sabado-a",
+      "numero": 2,
+      "ao_vivo": true,
+      "foco": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "saida": "capa-u3",
+      "modelo": "capa",
+      "plate": "p04-u3-podcast-b",
+      "numero": 3,
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "capa-u4",
+      "modelo": "capa",
+      "plate": "p05-u4-financeiro",
+      "numero": 4,
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "capa-u5",
+      "modelo": "capa",
+      "plate": "p06-u5-ajuda",
+      "numero": 5,
+      "foco": [
+        0.55,
+        0.42
+      ]
+    },
+    {
+      "saida": "capa-u6",
+      "modelo": "capa",
+      "plate": "p07-u6-beneficios",
+      "numero": 6,
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "heroi-u2-sabados",
+      "modelo": "recorte",
+      "plate": "p03-u2-sabado-a",
+      "tamanho": [
+        1600,
+        500
+      ],
+      "foco": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "saida": "heroi-u4-financeiro",
+      "modelo": "recorte",
+      "plate": "p05-u4-financeiro",
+      "tamanho": [
+        1600,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "heroi-u5-ajuda",
+      "modelo": "recorte",
+      "plate": "p06-u5-ajuda",
+      "tamanho": [
+        1600,
+        500
+      ],
+      "foco": [
+        0.55,
+        0.4
+      ]
+    },
+    {
+      "saida": "heroi-u6-beneficios",
+      "modelo": "recorte",
+      "plate": "p07-u6-beneficios",
+      "tamanho": [
+        1600,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "aviso-boas-vindas",
+      "modelo": "recorte",
+      "plate": "p08-aviso-porta",
+      "tamanho": [
+        1200,
+        800
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "poster-u3-corte1",
+      "modelo": "recorte",
+      "plate": "p09-podcast-detalhe-1",
+      "tamanho": [
+        1920,
+        1080
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "poster-u3-corte2",
+      "modelo": "recorte",
+      "plate": "p10-podcast-detalhe-2",
+      "tamanho": [
+        1920,
+        1080
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "poster-u3-corte3",
+      "modelo": "recorte",
+      "plate": "p11-podcast-detalhe-3",
+      "tamanho": [
+        1920,
+        1080
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "poster-u3-corte4",
+      "modelo": "recorte",
+      "plate": "p12-podcast-detalhe-4",
+      "tamanho": [
+        1920,
+        1080
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "conquista-calouro",
+      "modelo": "recorte",
+      "plate": "p13-conquista",
+      "tamanho": [
+        800,
+        800
+      ],
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "saida": "curso-presencial",
+      "modelo": "curso",
+      "plate": "p14-curso-presencial",
+      "rotulo": "Presencial",
+      "foco": [
+        0.5,
+        0.6
+      ],
+      "observacao": "Capa do card. O banner da página do curso Presencial é outra imagem, instalada à mão: curso-presencial-banner.webp (fonte em arte/compostas/curso-presencial-hd-fonte.png)."
+    },
+    {
+      "saida": "curso-hibrido",
+      "modelo": "curso",
+      "plate": "p15-curso-hibrido",
+      "rotulo": "Híbrido",
+      "foco": [
+        0.5,
+        0.52
+      ]
+    },
+    {
+      "saida": "curso-ead",
+      "modelo": "curso",
+      "plate": "p16-curso-ead",
+      "rotulo": "EAD",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "estender": {
+        "topo": 110,
+        "esquerda": 275,
+        "incl_topo": 2.1,
+        "incl_esq": 0.5,
+        "limite_x": 1500
+      }
+    },
+    {
+      "saida": "curso-ia-vendedores",
+      "modelo": "recorte",
+      "plate": "p17-ia-vendedores",
+      "tamanho": [
+        1200,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "curso-ia-professores",
+      "modelo": "recorte",
+      "plate": "p18-ia-professores",
+      "tamanho": [
+        1200,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "curso-ia-contadores",
+      "modelo": "recorte",
+      "plate": "p19-ia-contadores",
+      "tamanho": [
+        1200,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "curso-ia-assistentes",
+      "modelo": "recorte",
+      "plate": "p20-ia-assistentes",
+      "tamanho": [
+        1200,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "curso-ia-administradores",
+      "modelo": "recorte",
+      "plate": "p21-ia-administradores",
+      "tamanho": [
+        1200,
+        500
+      ],
+      "foco": [
+        0.5,
+        0.45
+      ]
+    }
+  ]
+}

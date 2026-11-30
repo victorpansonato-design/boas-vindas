@@ -1,0 +1,1 @@
+(async () => { const r = await fetch('/d2l/le/content/23235/fullscreen/302159/View?asv=False&skipHeader=True',{credentials:'include'}); const h = await r.text(); const m=[...h.matchAll(/<iframe[^>]+src="([^"]+)"/g)].map(x=>x[1]); return JSON.stringify(m); })()

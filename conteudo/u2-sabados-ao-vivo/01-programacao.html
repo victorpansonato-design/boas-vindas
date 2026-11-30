@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação dos sábados</title>
+<link rel="stylesheet" href="../_compartilhado/bv.css">
+</head>
+<body class="bv">
+<main class="bv-topico">
+  <header class="bv-heroi">
+    <img data-bv-arte src="../_compartilhado/img/heroi-u2-sabados.webp" alt="" loading="eager">
+    <div class="bv-heroi__texto">
+      <p class="bv-contexto"><span>Unidade 2</span><span class="bv-tempo"><svg class="bv-i bv-i--sm bv-i--plano" aria-hidden="true"><use href="../_compartilhado/icones.svg#clock"></use></svg>Ao vivo</span></p>
+      <h1>Sábados ao vivo</h1>
+      <p>Encontros de 1 hora com especialistas do UniAnchieta, pelo <span class="bv-com-marca"><img class="bv-marca-mini" src="../_compartilhado/img/marcas/google-meet.svg" alt="">Google Meet</span>. Todo sábado, até a primeira aula.</p>
+    </div>
+  </header>
+
+  <section class="bv-secao" aria-labelledby="titulo-programacao">
+    <header><h2 id="titulo-programacao">Programação</h2><p class="bv-pequeno">O botão do Meet é liberado 10 minutos antes do início.</p></header>
+    <div class="bv-trilho-cartoes" style="--bv-colunas:2">
+      <div class="bv-trilho-cartoes__lista" role="list" data-bv-agenda="encontros"></div>
+    </div>
+  </section>
+
+    <ul class="bv-lista">
+      <li><span class="bv-icone"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#clock"></use></svg></span><span class="bv-lista__texto"><strong>1 hora de conversa</strong><span>Com espaço para perguntas no chat.</span></span><span></span></li>
+      <li><span class="bv-icone"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#video-camera"></use></svg></span><span class="bv-lista__texto"><strong>Pelo <span class="bv-com-marca"><img class="bv-marca-mini" src="../_compartilhado/img/marcas/google-meet.svg" alt="">Google Meet</span></strong><span>Com o seu e-mail do UniAnchieta. Veja como entrar no próximo tópico.</span></span><span></span></li>
+      <li><span class="bv-icone"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#film-strip"></use></svg></span><span class="bv-lista__texto"><strong>Não pode ir?</strong><span>A gravação fica disponível aqui depois do encontro.</span></span><span></span></li>
+    </ul>
+
+  <!-- Dados da agenda. Datas no horário de Brasília (-03:00).
+       horarioDefinido:false enquanto o horário não for decidido (o botão de agenda some e a contagem mostra só os dias).
+       Quando houver link do Meet, preencha "meet". Depois do encontro, preencha "gravacao". -->
+  <script type="application/json" id="encontros">
+  {
+    "duracaoMin": 60,
+    "encontros": [
+      { "inicio": "2026-11-28T10:00:00-03:00", "horarioDefinido": false, "tema": "Inteligência artificial a seu favor: estude e trabalhe melhor com IA", "especialista": "", "meet": "", "gravacao": "" },
+      { "inicio": "2026-12-05T10:00:00-03:00", "horarioDefinido": false, "tema": "Investimentos para quem está começando", "especialista": "", "meet": "", "gravacao": "" },
+      { "inicio": "2026-12-12T10:00:00-03:00", "horarioDefinido": false, "tema": "Golpe ou verdade? Proteja-se de golpes digitais e deepfakes", "especialista": "", "meet": "", "gravacao": "" },
+      { "inicio": "2026-12-19T10:00:00-03:00", "horarioDefinido": false, "tema": "Ansiedade, sono e rotina: comece o ano mais leve", "especialista": "", "meet": "", "gravacao": "" },
+      { "pausa": "26/12 e 02/01: pausa de fim de ano. Boas festas!" },
+      { "inicio": "2027-01-09T10:00:00-03:00", "horarioDefinido": false, "tema": "Crie seu primeiro site conversando com a IA", "especialista": "", "meet": "", "gravacao": "" },
+      { "inicio": "2027-01-16T10:00:00-03:00", "horarioDefinido": false, "tema": "Falar bem em público sem travar", "especialista": "", "meet": "", "gravacao": "" },
+      { "inicio": "2027-01-23T10:00:00-03:00", "horarioDefinido": false, "tema": "LinkedIn e primeiro emprego, mesmo sem experiência", "especialista": "", "meet": "", "gravacao": "" },
+      { "inicio": "2027-01-30T10:00:00-03:00", "horarioDefinido": false, "tema": "Renda extra do zero: seu primeiro cliente com ferramentas gratuitas", "especialista": "", "meet": "", "gravacao": "" }
+    ]
+  }
+  </script>
+
+  <footer class="bv-rodape">
+    <a class="bv-proximo" data-proximo="u2t2">Próximo: Como entrar no <span class="bv-com-marca"><img class="bv-marca-mini" src="../_compartilhado/img/marcas/google-meet.svg" alt="">Google Meet</span><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-right"></use></svg></a>
+    <p class="bv-proximo__dica" hidden>Use a seta › no topo da tela para continuar.</p>
+  </footer>
+</main>
+<script src="../_compartilhado/bv.js" defer></script>
+</body>
+</html>

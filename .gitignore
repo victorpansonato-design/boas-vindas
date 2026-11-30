@@ -1,0 +1,12 @@
+node_modules/
+dist/
+clone/dist/
+# Dados pessoais e obras de terceiros (estudo local apenas)
+research/ava/raw/
+research/pinterest/raw/
+research/ava/shots/
+# Plates variações descartadas e temporários
+arte/plates/*-descartada*
+*.log
+.DS_Store
+Thumbs.db

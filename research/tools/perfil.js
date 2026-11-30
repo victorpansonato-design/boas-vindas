@@ -1,0 +1,1 @@
+(() => { const a=[...document.querySelectorAll('a[href]')].map(x=>x.getAttribute('href')).filter(h=>/^\/[^\/]+\/_saved\/?$|^\/[^\/]+\/?$/.test(h)); return JSON.stringify([...new Set(a)].slice(0,20)); })()

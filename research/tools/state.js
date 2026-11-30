@@ -1,0 +1,1 @@
+(() => { const out={title:document.title,url:location.href,frames:[]}; function walk(root){ root.querySelectorAll('*').forEach(e=>{ if(e.tagName==='IFRAME') out.frames.push(e.src); if(e.tagName==='VIDEO') out.frames.push('VIDEO:'+e.src); if(e.shadowRoot) walk(e.shadowRoot); }); } walk(document); return JSON.stringify(out); })()

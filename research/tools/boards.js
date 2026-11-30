@@ -1,0 +1,1 @@
+(() => { const out=[]; document.querySelectorAll('a[href*="/pansonato1663/"]').forEach(a=>{ const h=a.getAttribute('href'); const t=(a.innerText||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim(); if(h.split('/').filter(Boolean).length===2 && !/_saved|_created/.test(h)) out.push(h+' | '+t.slice(0,80)); }); return [...new Set(out)].join('\n'); })()

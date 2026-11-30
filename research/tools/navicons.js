@@ -1,0 +1,1 @@
+(() => JSON.stringify([...document.querySelectorAll('.d2l-navigation-ib-item')].map(it=>{ const a=it.querySelector('a'); const i=it.querySelector('img'); return {t:(it.textContent||'').trim(), href:a&&a.getAttribute('href'), img:i&&i.getAttribute('src'), vis:it.getBoundingClientRect().width>0}; })))()

@@ -1,0 +1,1 @@
+(() => { const out=[]; function walk(root){ root.querySelectorAll('*').forEach(e=>{ if(e.tagName==='IFRAME') out.push(e.src||e.getAttribute('src')); if(e.shadowRoot) walk(e.shadowRoot); }); } walk(document); return JSON.stringify(out); })()

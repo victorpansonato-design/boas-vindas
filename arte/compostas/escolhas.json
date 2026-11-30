@@ -1,0 +1,11 @@
+{
+  "instalado_em": "2026-11-27",
+  "variantes": {
+    "banner-curso": "b",
+    "capa-u1": "b",
+    "capa-u2": "a",
+    "heroi-u2-sabados": "a",
+    "capa-u3": "b"
+  },
+  "criterio": "recorte no AVA (capa 100px left-top, banner 200px, herói 16:5 e celular)"
+}
