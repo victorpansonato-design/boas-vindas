@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd clone && npm ci",
+  "buildCommand": "cd clone && npm run build",
+  "outputDirectory": "clone/dist"
+}
