@@ -38,12 +38,16 @@ conteudo/
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Título do tópico</title>
 <link rel="stylesheet" href="../_compartilhado/bv.css">
+<link rel="stylesheet" href="../_compartilhado/bv-r7.css">
+<link rel="stylesheet" href="../_compartilhado/bv-cel.css">
 </head>
 <body class="bv">
 <main class="bv-topico">
   ...
 </main>
 <script src="../_compartilhado/bv.js" defer></script>
+<script src="../_compartilhado/bv-r7.js" defer></script>
+<script src="../_compartilhado/bv-cel.js" defer></script>
 </body>
 </html>
 ```
@@ -53,6 +57,7 @@ conteudo/
 0. **Tópico de vídeo é só o vídeo** (como no AVA oficial): nada acima nem abaixo do player, nem transcrição. Conteúdo complementar vai num tópico HTML separado (`so_video()` no gerador).
 0. **Nada que dependa de guardar estado**: o AVA não salva o que o aluno marca ou escreve no tópico. Proibido checklist, planejador, campos de texto, botões de escolha que "lembram". Use quadros (`quadros()`; `linha_tempo()` virou um apelido), listas, abas e seletor de leitura.
 0b. **Cartão informativo não pode parecer botão**: informativo = superfície tingida, sem borda, sem reação ao mouse. Clicável (`a`/`button`) = branco, com borda e seta ou ícone de link.
+0d. **Celular é outra versão, não o computador encolhido** (95% dos acessos): mesma informação, forma própria. Use a camada `bv-cel.css`/`bv-cel.js` (carrossel `bv-cel-deslize`, gestos, ordem pensada para o polegar, botão de avançar largo). Confira todo tópico em 390 px com `MODOS=m node clone/scripts/conferir-topicos.mjs` e sem rolagem lateral com `node clone/scripts/medir-overflow.mjs`.
 0c. **Ocupe a largura**: o tópico vai até 1200 px, como uma videoaula do AVA. No computador, prefira lado a lado (`bv-dupla`, `bv-grade--3/4`, `bv-passos--linha`) a empilhar.
 0. **Expansões sempre animadas** (sanfona, abas, seletor): altura animada pelo `bv.js`, nunca troca instantânea.
 0. **Marcas citadas no texto ganham a logo em miniatura** (ex.: Google Meet, aplicado automaticamente pelo gerador).

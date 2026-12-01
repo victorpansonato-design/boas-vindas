@@ -37,6 +37,7 @@ def pagina(titulo, corpo):
 <title>{titulo}</title>
 <link rel="stylesheet" href="../_compartilhado/bv.css">
 <link rel="stylesheet" href="../_compartilhado/bv-r7.css">
+<link rel="stylesheet" href="../_compartilhado/bv-cel.css">
 </head>
 <body class="bv">
 <main class="bv-topico">
@@ -44,6 +45,7 @@ def pagina(titulo, corpo):
 </main>
 <script src="../_compartilhado/bv.js" defer></script>
 <script src="../_compartilhado/bv-r7.js" defer></script>
+<script src="../_compartilhado/bv-cel.js" defer></script>
 </body>
 </html>
 '''
@@ -53,8 +55,10 @@ def contexto(unidade, tempo):
     return f'<p class="bv-contexto"><span>{unidade}</span><span class="bv-tempo">{I("clock", "bv-i--sm bv-i--plano")}{tempo}</span></p>'
 
 
-def abertura(unidade, tempo, titulo, apoio):
-    return f'''  <header class="bv-abertura">
+def abertura(unidade, tempo, titulo, apoio, selo=None):
+    """selo: ícone que, no celular, vira um adesivo animado ao lado do título."""
+    adesivo = f'\n    <span class="bv-adesivo" aria-hidden="true">{I(selo)}</span>' if selo else ''
+    return f'''  <header class="bv-abertura{' bv-abertura--selo' if selo else ''}">{adesivo}
     {contexto(unidade, tempo)}
     <h1>{titulo}</h1>
     <p class="bv-apoio">{apoio}</p>
@@ -393,12 +397,12 @@ def u1():
     prova_digital = vidas('Prova das disciplinas digitais: 3 tentativas', 'On-line, aqui no AVA, no período do Calendário Acadêmico. Vale a maior nota. O aviso chega pelo e-mail do AVA.')
 
     corpo = '\n\n'.join([
-        abertura('Unidade 1', '3 min', 'Como funciona o presencial', 'Aulas no UniAnchieta de segunda a sexta e algumas disciplinas digitais, feitas aqui no AVA (o ambiente on-line das suas disciplinas).'),
+        abertura('Unidade 1', '3 min', 'Como funciona o presencial', 'Aulas no UniAnchieta de segunda a sexta e algumas disciplinas digitais, feitas aqui no AVA (o ambiente on-line das suas disciplinas).', 'chalkboard-teacher'),
         cena('Turnos de aula', [
             ('dia', 'sun', 'Diurno', 'Turno diurno, de segunda a sexta', '8h às 11h30', 'O turno e os dias dependem da sua grade curricular e da sua turma.'),
             ('noite', 'moon', 'Noturno', 'Turno noturno, de segunda a sexta', '19h10 às 22h40', 'O turno e os dias dependem da sua grade curricular e da sua turma.'),
         ]),
-        '  <div class="bv-dupla">\n' + anel(75, 100, '%', 'Presença mínima para ser aprovado', 'Vale nas disciplinas presenciais e nas remotas (ao vivo pelo Google Meet). As disciplinas digitais não têm controle de frequência.')
+        '  <div class="bv-dupla bv-cel-deslize">\n' + anel(75, 100, '%', 'Presença mínima para ser aprovado', 'Vale nas disciplinas presenciais e nas remotas (ao vivo pelo Google Meet). As disciplinas digitais não têm controle de frequência.')
         + '\n' + vidas('Provas: em sala e no AVA', 'Nas disciplinas presenciais, provas e trabalhos são em sala, nas datas que o professor informar.', '<p>Nas digitais, a prova é on-line, aqui no AVA: <strong style="color:#fff">3 tentativas</strong>, vale a maior nota. O aviso chega pelo e-mail do AVA.</p>') + '\n  </div>',
         FASES_DIGITAL,
         CALENDARIO_LINHA,
@@ -407,12 +411,12 @@ def u1():
     salvar('u1-bem-vindo/03-modalidade-presencial.html', pagina('Como funciona sua modalidade: presencial', corpo))
 
     corpo = '\n\n'.join([
-        abertura('Unidade 1', '3 min', 'Como funciona o híbrido', 'Você estuda de casa durante a semana e vai aos encontros presenciais conforme a opção escolhida na sua matrícula.'),
+        abertura('Unidade 1', '3 min', 'Como funciona o híbrido', 'Você estuda de casa durante a semana e vai aos encontros presenciais conforme a opção escolhida na sua matrícula.', 'house-line'),
         cena('Sua semana no híbrido', [
             ('casa', 'house-line', 'Na semana', 'Durante a semana', 'De casa', 'Conteúdos, vídeos e atividades ficam aqui no AVA. Você estuda no horário que der, respeitando os prazos.'),
             ('campus', 'buildings', 'Nos encontros', 'Encontros presenciais', 'No campus', 'Os dias seguem a opção que você escolheu na matrícula. ' + pend('Confira seus encontros no App Grupo Anchieta, em Horários.', 'Os encontros do híbrido aparecem em Horários no app?') + ' Eles fazem parte do curso: organize trabalho, família e transporte antes de as aulas começarem.'),
         ]),
-        '  <div class="bv-dupla">\n' + f'''    <div class="bv-anel">
+        '  <div class="bv-dupla bv-cel-deslize">\n' + f'''    <div class="bv-anel">
       <div class="bv-anel__circ" style="width:116px;height:116px;display:grid;place-items:center;border-radius:50%;background:var(--bv-azul-suave);color:var(--bv-azul)">{I("buildings").replace('class="bv-i"', 'class="bv-i" style="width:48px;height:48px"')}</div>
       <div><h3>Avaliações nos encontros</h3><p>{pend("Provas e trabalhos nos encontros, nas datas do Calendário Acadêmico.", "Como são as avaliações presenciais do híbrido")}</p></div>
     </div>''' + '\n' + prova_digital + '\n  </div>',
@@ -423,12 +427,12 @@ def u1():
     salvar('u1-bem-vindo/03-modalidade-hibrido.html', pagina('Como funciona sua modalidade: híbrido', corpo))
 
     corpo = '\n\n'.join([
-        abertura('Unidade 1', '3 min', 'Como funciona o EAD', 'Seu curso é totalmente a distância: você estuda aqui no AVA (o ambiente on-line das suas disciplinas), no seu ritmo e com prazos.'),
+        abertura('Unidade 1', '3 min', 'Como funciona o EAD', 'Seu curso é totalmente a distância: você estuda aqui no AVA (o ambiente on-line das suas disciplinas), no seu ritmo e com prazos.', 'laptop'),
         cena('Estudo e prova no EAD', [
             ('dia', 'clock', 'No dia a dia', 'Estudo', 'No seu ritmo', 'Conteúdos, vídeos e atividades ficam aqui no AVA. Dá para estudar pelo celular, em blocos curtos. As aulas ao vivo pelo Google Meet ficam gravadas.'),
             ('prova', 'map-pin', 'Na prova', 'Prova final', 'Presencial', 'Na sede do UniAnchieta ou no seu polo, nas datas do Calendário Acadêmico.'),
         ]),
-        '  <div class="bv-dupla">\n' + anel(48, 48, 'h', 'Tutor On-line responde em até 48 horas', 'Ele corrige atividades e tira dúvidas pelo AVA, sem contar fins de semana e feriados.')
+        '  <div class="bv-dupla bv-cel-deslize">\n' + anel(48, 48, 'h', 'Tutor On-line responde em até 48 horas', 'Ele corrige atividades e tira dúvidas pelo AVA, sem contar fins de semana e feriados.')
         + '\n' + vidas('Atividades que valem nota', '"Agora é com você!" e "Ficou claro?!" ao longo da disciplina. Cada uma tem prazo: não deixe acumular.') + '\n  </div>',
         FASES_DIGITAL.replace('Como é uma disciplina digital', 'Como é uma disciplina'),
         CALENDARIO_LINHA,
@@ -444,44 +448,71 @@ def resposta(chave, *partes):
 
 def u2():
     ext = 'target="_blank" rel="noopener"'
-    # 1. Onde pedir ajuda: conversa simulada com a assistente
-    chat = f'''  <div class="bv-chat-area">
-    <section class="bv-chat" data-bv-chat aria-label="Conversa de exemplo com a Assistente Virtual">
-      <div class="bv-chat__topo"><img src="../_compartilhado/img/assistente-ana.webp" alt=""><div><strong>Assistente Virtual</strong><span class="bv-status" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span></div></div>
-      <div class="bv-chat__corpo" aria-live="polite"></div>
-      <div class="bv-chat__opcoes" role="group" aria-label="Escolha um assunto">
-        <button type="button" data-resposta="onde">Onde eu te encontro?</button>
-        <button type="button" data-resposta="horario">Que horas a equipe atende?</button>
-        <button type="button" data-resposta="conteudo">Tenho dúvida de conteúdo</button>
-        <button type="button" data-resposta="documento">Preciso de um documento</button>
-        <button type="button" data-resposta="ava">Como uso o AVA?</button>
-        <button type="button" data-resposta="ouvidoria">Já tentei e não resolveram</button>
-        <button type="button" data-resposta="presencial" data-so="presencial hibrido">Quero falar pessoalmente</button>
-      </div>
-{resposta("ola", "Oi! Eu sou a Assistente Virtual do UniAnchieta.", "Fico no App Grupo Anchieta e no Aluno Online e resolvo a maioria das dúvidas. Quando preciso, chamo a equipe de atendimento.", "Escolha um assunto aqui embaixo.")}
-{resposta("onde", "Toque no meu ícone, no <strong>canto inferior direito</strong> da tela do app ou do Aluno Online.", 'É este aqui, ó:<br><img src="../_compartilhado/img/app-tela-inicial-assistente.webp" alt="Tela inicial do App Grupo Anchieta com o ícone da assistente no canto inferior direito">')}
-{resposta("horario", 'A equipe de atendimento fica on-line:<span class="bv-horario-mini"><span>Segunda a sexta: <strong>8h às 21h30</strong></span><span>Sábado: <strong>8h às 13h</strong></span></span>', "Horário de Brasília. Tenha seu <strong>RA</strong> (número de matrícula) e seu <strong>CPF</strong> por perto.")}
-{resposta("conteudo", "Dúvida de conteúdo ou de atividade é com o professor.", "Nas disciplinas digitais, mande mensagem ao <strong>Tutor On-line</strong> pelo AVA. Ele responde em até 48 horas, sem contar fins de semana e feriados.")}
-{resposta("documento", "Documentos e declarações você pede e acompanha em <strong>Solicitação de serviços</strong>, no Aluno Online.", f'<a href="{SOLICITACOES}" {ext}>Abrir Solicitação de serviços</a>')}
-{resposta("ava", "As perguntas frequentes ficam em <strong>Dúvidas sobre o AVA</strong>, no menu da página inicial.", f'<a href="https://ava.anchieta.br/d2l/lms/faq/view_faq.d2l?ou=6673" {ext}>Abrir Dúvidas sobre o AVA</a>')}
-{resposta("ouvidoria", "Se você já falou com o atendimento e não resolveu, a <strong>Ouvidoria</strong> acompanha o seu caso.", f'Tenha o número do protocolo em mãos. <a href="{OUVIDORIA}" {ext}>Abrir a Ouvidoria</a>')}
-{resposta("presencial", "O atendimento presencial fica no <strong>prédio administrativo, ao lado dos food trucks</strong>, no campus do UniAnchieta.")}
-    </section>
-    <div class="bv-chat-lado">
-      <div class="bv-relogio">
-        <span class="bv-status" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span>
-        <h3>Horário da equipe</h3>
-        <div class="bv-relogio__linha"><span>Segunda a sexta</span><b>8h às 21h30</b></div>
-        <div class="bv-relogio__linha"><span>Sábado</span><b>8h às 13h</b></div>
-        <small>Horário de Brasília</small>
-      </div>
-      <div class="bv-pin" data-so="presencial hibrido"><span class="bv-pin__icone">{I("buildings")}</span><div><h3>Prefere falar pessoalmente?</h3><p>Prédio administrativo, ao lado dos food trucks, no campus.</p></div></div>
-      <p class="bv-pequeno">Esta conversa é um exemplo: toque nos assuntos para ver as respostas. Para falar de verdade, use o ícone da assistente no app.</p>
+    # 1. Onde pedir ajuda: demonstração em loop de como chamar a Ana.
+    # Não é um chat: o celular desenhado não tem nada clicável, para ninguém achar que é o atendimento oficial.
+    sugestoes = ['Carteirinha do estudante', 'Esqueci minha senha', 'Como peço uma declaração de matrícula?', 'Onde vejo meus boletos?']
+    demo = f'''  <section class="bv-ana" aria-labelledby="ana-titulo">
+    <div class="bv-ana__demo" aria-hidden="true">
+      <span class="bv-ana__selo">{I("play-circle", "bv-i--sm")}Demonstração</span>
+      <div class="bv-ana__cel"><div class="bv-ana__tela">
+        <img src="../_compartilhado/img/app-tela-inicial-assistente.webp" alt="">
+        <div class="bv-ana__painel">
+          <div class="bv-ana__barra"><i class="bv-ana__menu"></i><img src="../_compartilhado/img/assistente-ana.webp" alt=""><span><b>Ana</b><small>Assistente do Grupo Anchieta</small></span><i class="bv-ana__fechar"></i></div>
+          <p class="bv-ana__ola"><span>Olá!</span>Como posso ajudar?</p>
+          <p class="bv-ana__sou">Sou a <b>Ana</b>, assistente do Grupo Anchieta.</p>
+          <div class="bv-ana__sug">{''.join(f'<span style="--k:{k}">{t}</span>' for k, t in enumerate(sugestoes))}</div>
+          <div class="bv-ana__conversa"><span class="bv-ana__voce">Onde vejo meus boletos?</span><span class="bv-ana__digita"><i></i><i></i><i></i></span></div>
+          <div class="bv-ana__campo"><span>Pergunte à Ana</span><i></i></div>
+          <small class="bv-ana__ia">A Ana é uma IA e pode cometer erros.</small>
+        </div>
+        <span class="bv-ana__dedo"></span>
+      </div></div>
     </div>
-  </div>'''
+    <div class="bv-ana__lado">
+      <h2 id="ana-titulo">Chame a Ana, a Assistente Virtual</h2>
+      <p class="bv-apoio">Ela fica no App Grupo Anchieta e no Aluno Online e resolve a maioria das dúvidas. Se precisar, chama a equipe de atendimento.</p>
+      <ol class="bv-ana__passos">
+        <li><b>1</b><span><strong>Abra o app ou o Aluno Online</strong>Entre com seu RA (número de matrícula) e sua senha.</span></li>
+        <li><b>2</b><span><strong>Toque na Ana</strong>O ícone dela fica no canto inferior direito da tela.</span></li>
+        <li><b>3</b><span><strong>Escolha um assunto ou escreva</strong>Tenha seu RA e seu CPF por perto.</span></li>
+      </ol>
+    </div>
+  </section>'''
+    dias = [(1, 'Seg', 8, 21.5), (2, 'Ter', 8, 21.5), (3, 'Qua', 8, 21.5), (4, 'Qui', 8, 21.5), (5, 'Sex', 8, 21.5), (6, 'Sáb', 8, 13), (0, 'Dom', 0, 0)]
+    colunas = ''.join(
+        f'<li data-dia="{d}"' + ('' if f else ' class="bv-fechado"') + '><span class="bv-expediente__trilho">'
+        + (f'<i style="--ini:{i};--fim:{f}"></i>' if f else '') + f'</span><b>{n}</b></li>' for d, n, i, f in dias)
+    semana = f'''  <section class="bv-expediente" aria-labelledby="expediente-titulo">
+    <div class="bv-expediente__topo"><h2 id="expediente-titulo">Horário da equipe de atendimento</h2><span class="bv-status bv-status--claro" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span></div>
+    <div class="bv-expediente__corpo">
+      <ol class="bv-expediente__dias" data-bv-expediente aria-hidden="true">{colunas}</ol>
+      <dl class="bv-expediente__resumo">
+        <div><dt>Segunda a sexta</dt><dd>8h às 21h30</dd></div>
+        <div><dt>Sábado</dt><dd>8h às 13h</dd></div>
+        <div><dt>Domingo</dt><dd>Sem atendimento</dd></div>
+      </dl>
+    </div>
+    <p class="bv-pequeno">Horário de Brasília.</p>
+  </section>'''
+    secretaria = f'''  <section class="bv-pin bv-pin--secretaria" data-so="presencial hibrido" aria-labelledby="secretaria-titulo"><span class="bv-pin__icone">{I("buildings")}</span><div><span class="bv-pin__rotulo">Atendimento presencial</span><h2 id="secretaria-titulo">Prefere falar pessoalmente? Vá à Secretaria</h2><p>Ela fica no <strong>prédio administrativo, ao lado dos food trucks</strong>, no campus do UniAnchieta.</p></div></section>'''
+    rotas = [
+        ('chalkboard-teacher', 'Dúvida de conteúdo ou de atividade', 'Fale com o professor. Nas disciplinas digitais, mande mensagem ao <strong>Tutor On-line</strong> pelo AVA: ele responde em até 48 horas.', ''),
+        ('file-text', 'Documento ou declaração', 'Peça e acompanhe em <strong>Solicitação de serviços</strong>, no Aluno Online.', f'<a class="bv-rota__link" href="{SOLICITACOES}" target="_blank" rel="noopener">Pedir um documento{I("arrow-square-out")}</a>'),
+        ('laptop', 'Dúvida sobre o AVA', 'As perguntas frequentes ficam em <strong>Dúvidas sobre o AVA</strong>, no menu da página inicial.', f'<a class="bv-rota__link" href="https://ava.anchieta.br/d2l/lms/faq/view_faq.d2l?ou=6673" target="_blank" rel="noopener">Ver perguntas frequentes{I("arrow-square-out")}</a>'),
+        ('megaphone', 'Falei com o atendimento e não resolveu', 'A <strong>Ouvidoria</strong> acompanha o seu caso. Tenha o número do protocolo em mãos.', f'<a class="bv-rota__link" href="{OUVIDORIA}" target="_blank" rel="noopener">Abrir a Ouvidoria{I("arrow-square-out")}</a>'),
+    ]
+    itens_rotas = '\n'.join(f'''      <li class="bv-rota"><span class="bv-rota__se"><span class="bv-rota__ic">{I(ic)}</span><span><small>Se for</small>{q}</span></span><span class="bv-rota__entao"><span>{r}</span>{lk}</span></li>''' for ic, q, r, lk in rotas)
+    rotas_html = f'''  <section class="bv-secao" aria-labelledby="rotas-titulo">
+    <h2 id="rotas-titulo">Cada dúvida tem um caminho</h2>
+    <ol class="bv-rotas">
+{itens_rotas}
+    </ol>
+  </section>'''
     corpo = '\n\n'.join([
-        heroi7('heroi-u5-ajuda.webp', 'Unidade 2', '1 min', 'Você tem com quem contar', 'Quase tudo se resolve com a Assistente Virtual. Experimente a conversa abaixo.', 'digitando'),
-        chat,
+        heroi7('heroi-u5-ajuda.webp', 'Unidade 2', '1 min', 'Você tem com quem contar', 'Quase tudo se resolve com a Ana, a Assistente Virtual do UniAnchieta.', 'digitando'),
+        demo,
+        '  <div class="bv-ajuda-base">\n' + semana + '\n' + secretaria + '\n  </div>',
+        rotas_html,
         rodape('u2t2', 'Próximo: Tenha o app no celular'),
     ])
     salvar('u2-ajuda-e-financeiro/01-onde-pedir-ajuda.html', pagina('Onde pedir ajuda', corpo))
@@ -505,6 +536,7 @@ def u2():
     <div class="bv-app__celular">
       <img src="../_compartilhado/img/app-tela-inicial-assistente.webp" alt="Tela inicial do App Grupo Anchieta">
 {botoes_pontos}
+      <div class="bv-app__folha" aria-live="polite"></div>
     </div>
     <div class="bv-app__lado">
       <div class="bv-secao"><h2>Toque nos pontos amarelos</h2><p class="bv-pequeno">É a tela inicial do app. Cada ponto mostra o que tem ali.</p></div>
@@ -534,7 +566,7 @@ def u2():
     slides = '\n'.join(f'''        <section class="bv-story bv-story--{c}" aria-label="{rot}"><div class="bv-story__arte" aria-hidden="true">{I(ic)}</div><small>{n} de {len(stories)} · {rot}</small><h3>{t}</h3><p>{x}</p>{b}</section>''' for n, (c, ic, rot, t, x, b) in enumerate(stories, 1))
     corpo = '\n\n'.join([
         heroi7('heroi-u4-financeiro.webp', 'Unidade 2', '1 min', 'Seu financeiro sem surpresas', 'Boletos, bolsa, reajuste e atendimento em 4 stories.', 'calendario'),
-        f'''  <section class="bv-dupla" style="align-items:center">
+        f'''  <section class="bv-dupla bv-fin" style="align-items:center">
     <div class="bv-secao" style="align-content:center">
       <h2>Seu financeiro em 4 stories</h2>
       <p class="bv-apoio">Toque nas bolinhas para escolher um assunto, ou nas laterais da tela para avançar e voltar. Segure para pausar.</p>
@@ -544,6 +576,7 @@ def u2():
     <div class="bv-stories" data-bv-stories>
       <div class="bv-stories__tela" tabindex="0" aria-label="Stories do financeiro. Use as setas do teclado para avançar e voltar.">
         <div class="bv-stories__barras" aria-hidden="true"></div>
+        <span class="bv-stories__toque" aria-hidden="true"><i></i>Toque para avançar</span>
 {slides}
       </div>
     </div>
@@ -561,8 +594,9 @@ def u2():
         </span>
       </button>'''
     corpo = '\n\n'.join([
-        abertura('Unidade 2', '2 min', 'Como pagar seu boleto', 'Três toques no App Grupo Anchieta. No Aluno Online, o caminho é o mesmo.'),
+        abertura('Unidade 2', '2 min', 'Como pagar seu boleto', 'Três toques no App Grupo Anchieta. No Aluno Online, o caminho é o mesmo.', 'qr-code'),
         f'''  <div class="bv-pagar">
+    <div class="bv-impressora"><span class="bv-impressora__boca" aria-hidden="true"></span>
     <section class="bv-recibo" aria-label="Passo a passo do pagamento">
       <div class="bv-recibo__topo"><b>PASSO A PASSO</b>{APP_IC.replace('class="bv-passo-ic"', 'class=""')}</div>
       <ol>
@@ -571,6 +605,7 @@ def u2():
         <li><div><strong>Escolha a parcela e pague</strong><span>Com Pix ou com o código de barras do boleto, no app do seu banco.</span></div></li>
       </ol>
     </section>
+    </div>
     <div class="bv-viradas">
 {virar('', 'qr-code', 'Pix', 'no mesmo dia', 'O pagamento aparece rapidinho.')}
 {virar('bv-virar--b', 'barcode', 'Boleto', 'em até 2 dias úteis', 'Sem contar sábado, domingo e feriado.')}
@@ -629,7 +664,7 @@ def u3():
     passos_regua = '\n'.join(f'''      <div class="bv-regua__passo"><span class="bv-icone">{I(ic)}</span><div><h3>{t}</h3><p>{x}</p></div></div>''' for ic, q, t, x in regua)
     marcas = ''.join(f'<span>{q}</span>' for ic, q, t, x in regua)
     corpo = '\n\n'.join([
-        abertura('Unidade 3', '2 min', 'Como entrar no Google Meet', 'Faça o teste antes de sábado. Leva 2 minutos e evita sufoco na hora do encontro.'),
+        abertura('Unidade 3', '2 min', 'Como entrar no Google Meet', 'Faça o teste antes de sábado. Leva 2 minutos e evita sufoco na hora do encontro.', 'video-camera'),
         f'''  <section class="bv-sala" data-bv-sala aria-label="Simulação da tela de entrada do Google Meet">
     <div class="bv-sala__video">
       <div class="bv-sala__avatar">{I("user-circle").replace('class="bv-i"', 'class="bv-i" style="width:56px;height:56px"')}</div>
@@ -693,7 +728,7 @@ def u4():
     ]
     cartas = '\n'.join(f'''      <article class="bv-carta"><span class="bv-carta__aspas" aria-hidden="true">“</span><small>{I(ic, "bv-i--sm")}{q}</small><div style="display:grid;gap:10px"><h3>{t}</h3><p>{x}</p></div></article>''' for ic, q, t, x in dicas)
     corpo = '\n\n'.join([
-        abertura('Unidade 4', '2 min', 'O que os veteranos ensinam', 'Seis dicas de quem já passou por esse começo. Passe as cartas.'),
+        abertura('Unidade 4', '2 min', 'O que os veteranos ensinam', 'Seis dicas de quem já passou por esse começo. Passe as cartas.', 'lightbulb'),
         f'''  <section class="bv-baralho" data-bv-baralho aria-label="Baralho de dicas">
     <div class="bv-baralho__pilha">
 {cartas}
@@ -711,6 +746,39 @@ def u4():
         rodape('fim', 'Concluir a Unidade 4'),
     ])
     salvar('u4-quem-ja-passou/05-o-que-os-veteranos-ensinam.html', pagina('O que os veteranos ensinam', corpo))
+
+
+# Planta que brota (desenhada aqui, sem imagem de banco): o caule se desenha, as folhas abrem
+# uma a uma e depois a planta balança devagar, em loop.
+def _folha(x, y, giro, esc, n):
+    return (f'<g transform="translate({x} {y}) rotate({giro}) scale({esc})"><g class="bv-planta__folha" style="--n:{n}">'
+            '<path d="M0 0C18-22 58-30 92-8C62 12 24 16 0 0Z" fill="url(#bvFolha)"/>'
+            '<path d="M2 0C30-6 58-9 88-8" stroke="#3d8f1f" stroke-width="1.6" fill="none" opacity=".55"/></g></g>')
+
+
+PLANTA = ('''  <figure class="bv-planta" aria-hidden="true">
+    <svg viewBox="0 0 260 300">
+      <defs>
+        <linearGradient id="bvFolha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f9d23"/><stop offset=".6" stop-color="#6cc93a"/><stop offset="1" stop-color="#9be05a"/></linearGradient>
+        <linearGradient id="bvTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4429"/><stop offset="1" stop-color="#3b2416"/></linearGradient>
+      </defs>
+      <ellipse cx="130" cy="284" rx="104" ry="9" fill="#0c111d" opacity=".08"/>
+      <g class="bv-planta__corpo">
+        <path class="bv-planta__caule" d="M131 252C129 214 127 180 129 146C131 112 133 82 131 52" stroke="#5fb534" stroke-width="7" stroke-linecap="round" fill="none"/>
+        ''' + ''.join([
+            _folha(129, 214, 200, 1.0, 0),
+            _folha(130, 176, -22, 1.05, 1),
+            _folha(129, 132, 206, .9, 2),
+            _folha(131, 100, -38, .82, 3),
+            _folha(131, 60, -66, .62, 4),
+            _folha(131, 60, -118, .6, 5),
+        ]) + '''
+      </g>
+      <path d="M34 284C58 246 96 232 130 232C164 232 204 246 228 284Z" fill="url(#bvTerra)"/>
+      <g fill="#2e1b10"><circle cx="62" cy="270" r="6"/><circle cx="98" cy="252" r="5"/><circle cx="170" cy="258" r="6"/><circle cx="204" cy="274" r="5"/><circle cx="140" cy="246" r="4"/></g>
+      <g fill="#7a4d2e"><circle cx="84" cy="266" r="4"/><circle cx="124" cy="262" r="3"/><circle cx="186" cy="266" r="4"/><circle cx="154" cy="276" r="3"/><circle cx="26" cy="284" r="3"/><circle cx="236" cy="283" r="3"/></g>
+    </svg>
+  </figure>''')
 
 
 # ---------------- UNIDADE 5 ----------------
@@ -756,7 +824,7 @@ def u5():
     quiz = [
         ('mito', 'Horas complementares são opcionais.', 'São obrigatórias: sem a carga horária completa até o último período, você não cola grau. A carga varia conforme o curso.'),
         ('verdade', 'Palestra, congresso, visita técnica e curso livre podem contar.', 'Eventos e cursos também valem. A lista do que é aceito está no FAQ acadêmico, no site do UniAnchieta.'),
-        ('mito', 'Dá para entregar tudo de uma vez no fim do curso.', 'A entrega é feita todo semestre, pelo Portal do Aluno, no prazo do Calendário Acadêmico.'),
+        ('mito', 'Todo curso exige a mesma quantidade de horas complementares.', 'A carga varia conforme o curso. Você entrega as horas todo semestre, pelo Portal do Aluno, no prazo do Calendário Acadêmico.'),
         ('verdade', 'Perdeu o prazo? Dá para enviar no começo do semestre seguinte.', 'Sim, se ainda faltam semestres. No último período, perder o prazo faz as horas virarem DP (dependência).'),
     ]
     qs = '\n'.join(f'''      <div class="bv-q" data-certo="{c}">
@@ -769,11 +837,12 @@ def u5():
           <span class="bv-poster__texto"><span class="bv-chip">Gratuito · 60 h</span><h3>IA para {nome}</h3><p>{desc}</p><span class="bv-poster__ver">Ver o curso{I("arrow-square-out")}</span></span>
         </a>''' for slug, nome, desc in CURSOS_IA)
     corpo = '\n\n'.join([
-        abertura('Unidade 5', '2 min', 'Aprenda mais e some horas para a formatura', 'Primeiro, um teste rápido sobre horas complementares. Depois, cursos gratuitos que contam horas.'),
+        abertura('Unidade 5', '2 min', 'Aprenda mais e some horas para a formatura', 'Primeiro, um teste rápido sobre horas complementares. Depois, cursos gratuitos que contam horas.', 'graduation-cap'),
         f'''  <section class="bv-secao" aria-labelledby="titulo-quiz">
     <header><h2 id="titulo-quiz">Horas complementares: mito ou verdade?</h2><p class="bv-pequeno">Horas complementares são atividades extras que fazem parte do curso. Responda e veja a explicação.</p></header>
-    <div class="bv-quiz" data-bv-quiz>
+    <div class="bv-quiz bv-cel-deslize" data-bv-quiz>
 {qs}
+      <div class="bv-placar" aria-live="polite"><span class="bv-placar__num"><b data-acertos>0</b> de {len(quiz)}</span><p data-placar-texto>Responda para ver seu placar.</p></div>
     </div>
   </section>''',
         f'''  <section class="bv-vitrine" data-bv-vitrine aria-labelledby="titulo-cursos">
@@ -805,10 +874,13 @@ def u5():
     itens_trilha = '\n'.join(f'      <li><small>{q}</small><h3>{t}</h3><p>{x}</p></li>' for q, t, x in trilha)
     corpo = '\n\n'.join([
         abertura('Unidade 5', '3 min', 'Prática Extensionista', 'É levar o que você aprende para o mundo real: o UniAnchieta sai do campus e vai até a comunidade.'),
-        '''  <div class="bv-frases">
+        '''  <div class="bv-pe-intro">
+''' + PLANTA + '''
+  <div class="bv-frases">
     <p>É <mark>obrigatória</mark> e faz parte do seu curso.<small>Exigida pelo MEC.</small></p>
     <p>Você usa o que aprende para <mark>ajudar a comunidade</mark>.<small>Pessoas, ONGs ou empresas.</small></p>
     <p>E <mark>escolhe o projeto</mark>, sozinho ou em grupo.<small>Liderança, empatia e trabalho em equipe.</small></p>
+  </div>
   </div>''',
         f'''  <div class="bv-dupla">
     <section class="bv-secao" aria-labelledby="titulo-trilha">
@@ -831,7 +903,7 @@ def u5():
   </div>''',
         f'''  <section class="bv-secao" aria-labelledby="titulo-onde">
     <h2 id="titulo-onde">Onde acompanhar e tirar dúvidas</h2>
-    <div class="bv-onde">
+    <div class="bv-onde bv-cel-deslize">
       <div class="bv-tela-mini"><div class="bv-tela-mini__barra">{APP_IC.replace('class="bv-passo-ic"', 'class=""')}App Grupo Anchieta</div><div class="bv-tela-mini__corpo">
         <div><strong>Acompanhe suas horas</strong>{caminho("Tela inicial", "Mais", "Prática Extensionista")}</div>
         <div><strong>Tire dúvidas com o tutor</strong><span class="bv-pequeno">Toque no ícone de casa e depois em {caminho("Sobre a Prática Extensionista", "Fale com o Tutor")}</span></div>

@@ -42,9 +42,9 @@ Leia também, conforme a tarefa:
 - A modalidade se chama **Híbrido** (não "semipresencial").
 
 **Canais oficiais (não invente outros)**
-- Atendimento de todas as modalidades: **Assistente Virtual**, no App Grupo Anchieta ou no Aluno Online (ícone no canto inferior direito). Ela aciona a equipe humana quando precisa. Equipe: seg. a sex., 8h às 21h30; sáb., 8h às 13h.
+- Atendimento de todas as modalidades: **Assistente Virtual**, que se chama **Ana** ("Ana, assistente do Grupo Anchieta"), no App Grupo Anchieta ou no Aluno Online (ícone no canto inferior direito). Ela aciona a equipe humana quando precisa. Equipe: seg. a sex., 8h às 21h30; sáb., 8h às 13h.
 - Não existe WhatsApp nem e-mail de atendimento ao aluno. Não cite coordenador de curso: dúvida de conteúdo é com o professor (ou Tutor On-line nas disciplinas digitais).
-- Atendimento presencial (só Presencial e Híbrido): prédio administrativo, ao lado dos food trucks.
+- Atendimento presencial (só Presencial e Híbrido): é a **Secretaria**, no prédio administrativo, ao lado dos food trucks.
 - Financeiro: não fale de CEU, de perda de desconto nem de data de vencimento (cada aluno tem a sua).
 
 **Verbos e ações**

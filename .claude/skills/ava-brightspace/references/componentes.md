@@ -48,7 +48,7 @@ Os 3 cursos (Presencial, Híbrido, EAD) usam os mesmos arquivos. A modalidade ch
 ## Rodada 7: um formato por tópico (`bv-r7.css` + `bv-r7.js`)
 Regra: nenhuma estrutura se repete entre tópicos, e tudo lado a lado fica com o mesmo topo e a mesma altura.
 - U1 modalidade: cena alternável (`[data-bv-cena]`, céu de dia/noite), anel que enche (`[data-bv-anel]`), vidas (`.bv-vidas`), fases de jogo (`[data-bv-fases]`).
-- U2 ajuda: chat simulado com a assistente (`[data-bv-chat]`, respostas em `<template data-resposta>`), status "equipe on-line agora" calculado pela hora de Brasília.
+- U2 ajuda: substituído na rodada 8 (o chat simulado parecia o atendimento oficial). O `[data-bv-chat]` continua no `bv-r7.js`, mas nenhum tópico usa.
 - U2 app: celular com pontos tocáveis (`[data-bv-app]`).
 - U2 financeiro: stories (`[data-bv-stories]`). U2 pagar: recibo (`.bv-recibo`) + cartões que viram (`[data-bv-virar]`).
 - U3 programação: letreiro em loop (`.bv-letreiro`) + agenda em formato de ingresso. U3 Meet: sala de espera simulada (`[data-bv-sala]`), segmento (`[data-bv-segmento]`), régua de arrastar (`[data-bv-regua]`).
@@ -56,3 +56,25 @@ Regra: nenhuma estrutura se repete entre tópicos, e tudo lado a lado fica com o
 - U5 benefícios: carteira de cartões (`[data-bv-carteira]`). U5 cursos: mito ou verdade (`[data-bv-quiz]`) + vitrine de pôsteres (`[data-bv-vitrine]`). U5 Prática: marca-texto (`.bv-frases`), trilha que acende (`[data-bv-trilha]`), simulador de horas (`[data-bv-horas]`).
 - Heróis vivos: `heroi7(..., vivo)` põe uma camada animada sobre a ilustração (`digitando`, `calendario`, `cartao`, `tela`).
 Nada disso salva estado: ao recarregar, tudo volta ao começo.
+
+## Rodada 8: o celular é uma versão própria (`bv-cel.css` + `bv-cel.js`)
+95% dos alunos abrem pelo celular. Mesmas informações do computador, outra forma. Tudo abaixo de 720 px:
+- **Topo**: herói de ponta a ponta com cantos de baixo arredondados; sem herói, faixa clara com **adesivo** animado (`abertura(..., selo='ícone')`).
+- **Avançar**: `.bv-proximo` vira botão largo azul na zona do polegar.
+- **Aparecer ao rolar**: blocos fora da tela entram com fade (IntersectionObserver; funciona dentro do iframe do AVA, que rola por fora).
+- **Carrossel de deslizar**: classe `bv-cel-deslize` em qualquer grupo lado a lado → no celular vira trilho com encaixe, pontinhos e "espiadinha" do próximo. Usado em: U1 (anel + provas), U5 quiz e U5 "Onde acompanhar".
+- **Gestos**: deslizar na cena (U1), no painel das fases (U1) e nos stories (U2); arrastar a carta do baralho (U4, a carta segue o dedo).
+- **Vibração curta** (Android) nos toques de componentes interativos.
+- **Ordem pensada para o celular** (via `display: contents` + `order`): stories (bolinhas → story → aviso), app (título → celular → atalhos → lojas), baralho e carteira (texto curto antes, detalhe depois).
+- **U2 app**: o detalhe do ponto tocado sobe como folha (bottom sheet) dentro do celular desenhado (`.bv-app__folha`), em cima ou embaixo conforme a posição do ponto.
+
+Componentes novos (valem em qualquer tela):
+- **Demonstração da Ana** (`.bv-ana`): celular com a tela real do app; loop de 10 s mostra o dedo tocando na Ana, o painel dela abrindo e uma sugestão sendo escolhida. Nada é clicável e há o selo "Demonstração", para ninguém confundir com o atendimento oficial. Os passos ao lado acendem no mesmo ritmo; no celular viram legenda.
+- **Horário em barras** (`.bv-expediente`, `[data-bv-expediente]`): semana com uma barra por dia (6h–24h), "hoje" e a linha vermelha da hora atual de Brasília.
+- **Rotas "se → então"** (`.bv-rotas`/`.bv-rota`): cada dúvida com o seu destino; no computador, 4 colunas alinhadas por subgrid.
+- **Secretaria** (`.bv-pin--secretaria`): alfinete sobre um mapinha desenhado (Presencial e Híbrido).
+- **Impressora** (`.bv-impressora`): o recibo do "Como pagar" sai da impressora quando aparece.
+- **Planta que brota** (`PLANTA`, `.bv-planta`): SVG próprio; o caule se desenha, as folhas abrem e ela balança. No celular fica no canto direito, com o texto em volta.
+- **Placar** (`.bv-placar`): conta os acertos do mito ou verdade, com confete ao gabaritar. Some ao recarregar.
+- **Torre de horas**: no computador o simulador da Prática empilha as horas na vertical e ocupa a coluna toda.
+

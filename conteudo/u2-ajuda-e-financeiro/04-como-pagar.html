@@ -6,16 +6,19 @@
 <title>Como pagar seu boleto</title>
 <link rel="stylesheet" href="../_compartilhado/bv.css">
 <link rel="stylesheet" href="../_compartilhado/bv-r7.css">
+<link rel="stylesheet" href="../_compartilhado/bv-cel.css">
 </head>
 <body class="bv">
 <main class="bv-topico">
-  <header class="bv-abertura">
+  <header class="bv-abertura bv-abertura--selo">
+    <span class="bv-adesivo" aria-hidden="true"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#qr-code"></use></svg></span>
     <p class="bv-contexto"><span>Unidade 2</span><span class="bv-tempo"><svg class="bv-i bv-i--sm bv-i--plano" aria-hidden="true"><use href="../_compartilhado/icones.svg#clock"></use></svg>2 min</span></p>
     <h1>Como pagar seu boleto</h1>
     <p class="bv-apoio">Três toques no App Grupo Anchieta. No Aluno Online, o caminho é o mesmo.</p>
   </header>
 
   <div class="bv-pagar">
+    <div class="bv-impressora"><span class="bv-impressora__boca" aria-hidden="true"></span>
     <section class="bv-recibo" aria-label="Passo a passo do pagamento">
       <div class="bv-recibo__topo"><b>PASSO A PASSO</b><img class="" src="../_compartilhado/img/app-grupo-anchieta.png" alt=""></div>
       <ol>
@@ -24,6 +27,7 @@
         <li><div><strong>Escolha a parcela e pague</strong><span>Com Pix ou com o código de barras do boleto, no app do seu banco.</span></div></li>
       </ol>
     </section>
+    </div>
     <div class="bv-viradas">
       <button type="button" class="bv-virar " data-bv-virar aria-pressed="false" aria-label="Pix: toque para ver em quanto tempo o pagamento é reconhecido">
         <span class="bv-virar__miolo">
@@ -57,5 +61,6 @@
 </main>
 <script src="../_compartilhado/bv.js" defer></script>
 <script src="../_compartilhado/bv-r7.js" defer></script>
+<script src="../_compartilhado/bv-cel.js" defer></script>
 </body>
 </html>

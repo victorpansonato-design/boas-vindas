@@ -6,10 +6,12 @@
 <title>Cursos gratuitos e horas complementares</title>
 <link rel="stylesheet" href="../_compartilhado/bv.css">
 <link rel="stylesheet" href="../_compartilhado/bv-r7.css">
+<link rel="stylesheet" href="../_compartilhado/bv-cel.css">
 </head>
 <body class="bv">
 <main class="bv-topico">
-  <header class="bv-abertura">
+  <header class="bv-abertura bv-abertura--selo">
+    <span class="bv-adesivo" aria-hidden="true"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#graduation-cap"></use></svg></span>
     <p class="bv-contexto"><span>Unidade 5</span><span class="bv-tempo"><svg class="bv-i bv-i--sm bv-i--plano" aria-hidden="true"><use href="../_compartilhado/icones.svg#clock"></use></svg>2 min</span></p>
     <h1>Aprenda mais e some horas para a formatura</h1>
     <p class="bv-apoio">Primeiro, um teste rápido sobre horas complementares. Depois, cursos gratuitos que contam horas.</p>
@@ -17,7 +19,7 @@
 
   <section class="bv-secao" aria-labelledby="titulo-quiz">
     <header><h2 id="titulo-quiz">Horas complementares: mito ou verdade?</h2><p class="bv-pequeno">Horas complementares são atividades extras que fazem parte do curso. Responda e veja a explicação.</p></header>
-    <div class="bv-quiz" data-bv-quiz>
+    <div class="bv-quiz bv-cel-deslize" data-bv-quiz>
       <div class="bv-q" data-certo="mito">
         <p class="bv-q__frase">Horas complementares são opcionais.</p>
         <div class="bv-q__votos"><button type="button" data-voto="mito">Mito</button><button type="button" data-voto="verdade">Verdade</button></div>
@@ -29,15 +31,16 @@
         <div class="bv-q__resposta" aria-live="polite"><span class="bv-q__veredito"></span><p>Eventos e cursos também valem. A lista do que é aceito está no FAQ acadêmico, no site do UniAnchieta.</p><button type="button" data-refazer>Responder de novo</button></div>
       </div>
       <div class="bv-q" data-certo="mito">
-        <p class="bv-q__frase">Dá para entregar tudo de uma vez no fim do curso.</p>
+        <p class="bv-q__frase">Todo curso exige a mesma quantidade de horas complementares.</p>
         <div class="bv-q__votos"><button type="button" data-voto="mito">Mito</button><button type="button" data-voto="verdade">Verdade</button></div>
-        <div class="bv-q__resposta" aria-live="polite"><span class="bv-q__veredito"></span><p>A entrega é feita todo semestre, pelo Portal do Aluno, no prazo do Calendário Acadêmico.</p><button type="button" data-refazer>Responder de novo</button></div>
+        <div class="bv-q__resposta" aria-live="polite"><span class="bv-q__veredito"></span><p>A carga varia conforme o curso. Você entrega as horas todo semestre, pelo Portal do Aluno, no prazo do Calendário Acadêmico.</p><button type="button" data-refazer>Responder de novo</button></div>
       </div>
       <div class="bv-q" data-certo="verdade">
         <p class="bv-q__frase">Perdeu o prazo? Dá para enviar no começo do semestre seguinte.</p>
         <div class="bv-q__votos"><button type="button" data-voto="mito">Mito</button><button type="button" data-voto="verdade">Verdade</button></div>
         <div class="bv-q__resposta" aria-live="polite"><span class="bv-q__veredito"></span><p>Sim, se ainda faltam semestres. No último período, perder o prazo faz as horas virarem DP (dependência).</p><button type="button" data-refazer>Responder de novo</button></div>
       </div>
+      <div class="bv-placar" aria-live="polite"><span class="bv-placar__num"><b data-acertos>0</b> de 4</span><p data-placar-texto>Responda para ver seu placar.</p></div>
     </div>
   </section>
 
@@ -82,5 +85,6 @@
 </main>
 <script src="../_compartilhado/bv.js" defer></script>
 <script src="../_compartilhado/bv-r7.js" defer></script>
+<script src="../_compartilhado/bv-cel.js" defer></script>
 </body>
 </html>

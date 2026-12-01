@@ -13,7 +13,8 @@ for (const modo of modos) {
 	for (const a of arquivos) {
 		const [arq, mod] = a.split('@');
 		await p.goto(`http://127.0.0.1:5180/conteudo/${arq}?modalidade=${mod || 'presencial'}`, { waitUntil: 'networkidle0' });
-		await espera(1200);
+		await p.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < h; y += 300) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } await new Promise((r) => setTimeout(r, 700)); window.scrollTo(0, 0); });
+		await espera(Number(process.env.ESPERA || 2600));
 		const nome = modo + '-' + arq.replace(/\//g, '_').replace('.html', '') + (mod ? '-' + mod : '');
 		await p.screenshot({ path: path.join(saida, nome + '.png'), fullPage: true });
 	}

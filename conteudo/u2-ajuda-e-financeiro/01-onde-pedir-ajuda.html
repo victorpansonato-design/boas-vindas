@@ -6,6 +6,7 @@
 <title>Onde pedir ajuda</title>
 <link rel="stylesheet" href="../_compartilhado/bv.css">
 <link rel="stylesheet" href="../_compartilhado/bv-r7.css">
+<link rel="stylesheet" href="../_compartilhado/bv-cel.css">
 </head>
 <body class="bv">
 <main class="bv-topico">
@@ -14,44 +15,63 @@
     <div class="bv-heroi__texto">
       <p class="bv-contexto"><span>Unidade 2</span><span class="bv-tempo"><svg class="bv-i bv-i--sm bv-i--plano" aria-hidden="true"><use href="../_compartilhado/icones.svg#clock"></use></svg>1 min</span></p>
       <h1>Você tem com quem contar</h1>
-      <p>Quase tudo se resolve com a Assistente Virtual. Experimente a conversa abaixo.</p>
+      <p>Quase tudo se resolve com a Ana, a Assistente Virtual do UniAnchieta.</p>
     </div>
   </header>
 
-  <div class="bv-chat-area">
-    <section class="bv-chat" data-bv-chat aria-label="Conversa de exemplo com a Assistente Virtual">
-      <div class="bv-chat__topo"><img src="../_compartilhado/img/assistente-ana.webp" alt=""><div><strong>Assistente Virtual</strong><span class="bv-status" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span></div></div>
-      <div class="bv-chat__corpo" aria-live="polite"></div>
-      <div class="bv-chat__opcoes" role="group" aria-label="Escolha um assunto">
-        <button type="button" data-resposta="onde">Onde eu te encontro?</button>
-        <button type="button" data-resposta="horario">Que horas a equipe atende?</button>
-        <button type="button" data-resposta="conteudo">Tenho dúvida de conteúdo</button>
-        <button type="button" data-resposta="documento">Preciso de um documento</button>
-        <button type="button" data-resposta="ava">Como uso o AVA?</button>
-        <button type="button" data-resposta="ouvidoria">Já tentei e não resolveram</button>
-        <button type="button" data-resposta="presencial" data-so="presencial hibrido">Quero falar pessoalmente</button>
-      </div>
-      <template data-resposta="ola"><div class="bv-parte">Oi! Eu sou a Assistente Virtual do UniAnchieta.</div><div class="bv-parte">Fico no App Grupo Anchieta e no Aluno Online e resolvo a maioria das dúvidas. Quando preciso, chamo a equipe de atendimento.</div><div class="bv-parte">Escolha um assunto aqui embaixo.</div></template>
-      <template data-resposta="onde"><div class="bv-parte">Toque no meu ícone, no <strong>canto inferior direito</strong> da tela do app ou do Aluno Online.</div><div class="bv-parte">É este aqui, ó:<br><img src="../_compartilhado/img/app-tela-inicial-assistente.webp" alt="Tela inicial do App Grupo Anchieta com o ícone da assistente no canto inferior direito"></div></template>
-      <template data-resposta="horario"><div class="bv-parte">A equipe de atendimento fica on-line:<span class="bv-horario-mini"><span>Segunda a sexta: <strong>8h às 21h30</strong></span><span>Sábado: <strong>8h às 13h</strong></span></span></div><div class="bv-parte">Horário de Brasília. Tenha seu <strong>RA</strong> (número de matrícula) e seu <strong>CPF</strong> por perto.</div></template>
-      <template data-resposta="conteudo"><div class="bv-parte">Dúvida de conteúdo ou de atividade é com o professor.</div><div class="bv-parte">Nas disciplinas digitais, mande mensagem ao <strong>Tutor On-line</strong> pelo AVA. Ele responde em até 48 horas, sem contar fins de semana e feriados.</div></template>
-      <template data-resposta="documento"><div class="bv-parte">Documentos e declarações você pede e acompanha em <strong>Solicitação de serviços</strong>, no Aluno Online.</div><div class="bv-parte"><a href="https://app.anchieta.br/aluno-online/solicitacao-servicos" target="_blank" rel="noopener">Abrir Solicitação de serviços</a></div></template>
-      <template data-resposta="ava"><div class="bv-parte">As perguntas frequentes ficam em <strong>Dúvidas sobre o AVA</strong>, no menu da página inicial.</div><div class="bv-parte"><a href="https://ava.anchieta.br/d2l/lms/faq/view_faq.d2l?ou=6673" target="_blank" rel="noopener">Abrir Dúvidas sobre o AVA</a></div></template>
-      <template data-resposta="ouvidoria"><div class="bv-parte">Se você já falou com o atendimento e não resolveu, a <strong>Ouvidoria</strong> acompanha o seu caso.</div><div class="bv-parte">Tenha o número do protocolo em mãos. <a href="https://anchieta.br/ouvidoria/" target="_blank" rel="noopener">Abrir a Ouvidoria</a></div></template>
-      <template data-resposta="presencial"><div class="bv-parte">O atendimento presencial fica no <strong>prédio administrativo, ao lado dos food trucks</strong>, no campus do UniAnchieta.</div></template>
-    </section>
-    <div class="bv-chat-lado">
-      <div class="bv-relogio">
-        <span class="bv-status" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span>
-        <h3>Horário da equipe</h3>
-        <div class="bv-relogio__linha"><span>Segunda a sexta</span><b>8h às 21h30</b></div>
-        <div class="bv-relogio__linha"><span>Sábado</span><b>8h às 13h</b></div>
-        <small>Horário de Brasília</small>
-      </div>
-      <div class="bv-pin" data-so="presencial hibrido"><span class="bv-pin__icone"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#buildings"></use></svg></span><div><h3>Prefere falar pessoalmente?</h3><p>Prédio administrativo, ao lado dos food trucks, no campus.</p></div></div>
-      <p class="bv-pequeno">Esta conversa é um exemplo: toque nos assuntos para ver as respostas. Para falar de verdade, use o ícone da assistente no app.</p>
+  <section class="bv-ana" aria-labelledby="ana-titulo">
+    <div class="bv-ana__demo" aria-hidden="true">
+      <span class="bv-ana__selo"><svg class="bv-i bv-i--sm" aria-hidden="true"><use href="../_compartilhado/icones.svg#play-circle"></use></svg>Demonstração</span>
+      <div class="bv-ana__cel"><div class="bv-ana__tela">
+        <img src="../_compartilhado/img/app-tela-inicial-assistente.webp" alt="">
+        <div class="bv-ana__painel">
+          <div class="bv-ana__barra"><i class="bv-ana__menu"></i><img src="../_compartilhado/img/assistente-ana.webp" alt=""><span><b>Ana</b><small>Assistente do Grupo Anchieta</small></span><i class="bv-ana__fechar"></i></div>
+          <p class="bv-ana__ola"><span>Olá!</span>Como posso ajudar?</p>
+          <p class="bv-ana__sou">Sou a <b>Ana</b>, assistente do Grupo Anchieta.</p>
+          <div class="bv-ana__sug"><span style="--k:0">Carteirinha do estudante</span><span style="--k:1">Esqueci minha senha</span><span style="--k:2">Como peço uma declaração de matrícula?</span><span style="--k:3">Onde vejo meus boletos?</span></div>
+          <div class="bv-ana__conversa"><span class="bv-ana__voce">Onde vejo meus boletos?</span><span class="bv-ana__digita"><i></i><i></i><i></i></span></div>
+          <div class="bv-ana__campo"><span>Pergunte à Ana</span><i></i></div>
+          <small class="bv-ana__ia">A Ana é uma IA e pode cometer erros.</small>
+        </div>
+        <span class="bv-ana__dedo"></span>
+      </div></div>
     </div>
+    <div class="bv-ana__lado">
+      <h2 id="ana-titulo">Chame a Ana, a Assistente Virtual</h2>
+      <p class="bv-apoio">Ela fica no App Grupo Anchieta e no Aluno Online e resolve a maioria das dúvidas. Se precisar, chama a equipe de atendimento.</p>
+      <ol class="bv-ana__passos">
+        <li><b>1</b><span><strong>Abra o app ou o Aluno Online</strong>Entre com seu RA (número de matrícula) e sua senha.</span></li>
+        <li><b>2</b><span><strong>Toque na Ana</strong>O ícone dela fica no canto inferior direito da tela.</span></li>
+        <li><b>3</b><span><strong>Escolha um assunto ou escreva</strong>Tenha seu RA e seu CPF por perto.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="bv-ajuda-base">
+  <section class="bv-expediente" aria-labelledby="expediente-titulo">
+    <div class="bv-expediente__topo"><h2 id="expediente-titulo">Horário da equipe de atendimento</h2><span class="bv-status bv-status--claro" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span></div>
+    <div class="bv-expediente__corpo">
+      <ol class="bv-expediente__dias" data-bv-expediente aria-hidden="true"><li data-dia="1"><span class="bv-expediente__trilho"><i style="--ini:8;--fim:21.5"></i></span><b>Seg</b></li><li data-dia="2"><span class="bv-expediente__trilho"><i style="--ini:8;--fim:21.5"></i></span><b>Ter</b></li><li data-dia="3"><span class="bv-expediente__trilho"><i style="--ini:8;--fim:21.5"></i></span><b>Qua</b></li><li data-dia="4"><span class="bv-expediente__trilho"><i style="--ini:8;--fim:21.5"></i></span><b>Qui</b></li><li data-dia="5"><span class="bv-expediente__trilho"><i style="--ini:8;--fim:21.5"></i></span><b>Sex</b></li><li data-dia="6"><span class="bv-expediente__trilho"><i style="--ini:8;--fim:13"></i></span><b>Sáb</b></li><li data-dia="0" class="bv-fechado"><span class="bv-expediente__trilho"></span><b>Dom</b></li></ol>
+      <dl class="bv-expediente__resumo">
+        <div><dt>Segunda a sexta</dt><dd>8h às 21h30</dd></div>
+        <div><dt>Sábado</dt><dd>8h às 13h</dd></div>
+        <div><dt>Domingo</dt><dd>Sem atendimento</dd></div>
+      </dl>
+    </div>
+    <p class="bv-pequeno">Horário de Brasília.</p>
+  </section>
+  <section class="bv-pin bv-pin--secretaria" data-so="presencial hibrido" aria-labelledby="secretaria-titulo"><span class="bv-pin__icone"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#buildings"></use></svg></span><div><span class="bv-pin__rotulo">Atendimento presencial</span><h2 id="secretaria-titulo">Prefere falar pessoalmente? Vá à Secretaria</h2><p>Ela fica no <strong>prédio administrativo, ao lado dos food trucks</strong>, no campus do UniAnchieta.</p></div></section>
   </div>
+
+  <section class="bv-secao" aria-labelledby="rotas-titulo">
+    <h2 id="rotas-titulo">Cada dúvida tem um caminho</h2>
+    <ol class="bv-rotas">
+      <li class="bv-rota"><span class="bv-rota__se"><span class="bv-rota__ic"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#chalkboard-teacher"></use></svg></span><span><small>Se for</small>Dúvida de conteúdo ou de atividade</span></span><span class="bv-rota__entao"><span>Fale com o professor. Nas disciplinas digitais, mande mensagem ao <strong>Tutor On-line</strong> pelo AVA: ele responde em até 48 horas.</span></span></li>
+      <li class="bv-rota"><span class="bv-rota__se"><span class="bv-rota__ic"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#file-text"></use></svg></span><span><small>Se for</small>Documento ou declaração</span></span><span class="bv-rota__entao"><span>Peça e acompanhe em <strong>Solicitação de serviços</strong>, no Aluno Online.</span><a class="bv-rota__link" href="https://app.anchieta.br/aluno-online/solicitacao-servicos" target="_blank" rel="noopener">Pedir um documento<svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg></a></span></li>
+      <li class="bv-rota"><span class="bv-rota__se"><span class="bv-rota__ic"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#laptop"></use></svg></span><span><small>Se for</small>Dúvida sobre o AVA</span></span><span class="bv-rota__entao"><span>As perguntas frequentes ficam em <strong>Dúvidas sobre o AVA</strong>, no menu da página inicial.</span><a class="bv-rota__link" href="https://ava.anchieta.br/d2l/lms/faq/view_faq.d2l?ou=6673" target="_blank" rel="noopener">Ver perguntas frequentes<svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg></a></span></li>
+      <li class="bv-rota"><span class="bv-rota__se"><span class="bv-rota__ic"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#megaphone"></use></svg></span><span><small>Se for</small>Falei com o atendimento e não resolveu</span></span><span class="bv-rota__entao"><span>A <strong>Ouvidoria</strong> acompanha o seu caso. Tenha o número do protocolo em mãos.</span><a class="bv-rota__link" href="https://anchieta.br/ouvidoria/" target="_blank" rel="noopener">Abrir a Ouvidoria<svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg></a></span></li>
+    </ol>
+  </section>
 
   <footer class="bv-rodape">
     <a class="bv-proximo" data-proximo="u2t2">Próximo: Tenha o app no celular<svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-right"></use></svg></a>
@@ -60,5 +80,6 @@
 </main>
 <script src="../_compartilhado/bv.js" defer></script>
 <script src="../_compartilhado/bv-r7.js" defer></script>
+<script src="../_compartilhado/bv-cel.js" defer></script>
 </body>
 </html>
