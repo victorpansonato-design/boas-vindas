@@ -14,7 +14,7 @@ for (const m of ['presencial', 'hibrido', 'ead']) {
 	await d.screenshot({ path: path.join(saida, `banner-${m}.png`), clip: { x: 0, y: 180, width: 1309, height: 320 } });
 }
 const c = await nav.newPage();
-await c.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
+await c.emulate({ viewport: { width: 360, height: 800, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
 for (const m of ['presencial', 'hibrido', 'ead']) {
 	const estado = { progresso: { [m]: { concluidos: {}, conquistaVista: true } }, modalidade: m, liberarTudo: true, pendencias: false, moldura: false, barraLateralAberta: false };
 	await c.goto('about:blank'); await c.goto(`http://127.0.0.1:5180/?apresentacao=0#/c/${m}`, { waitUntil: 'networkidle0' });

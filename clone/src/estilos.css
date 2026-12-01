@@ -180,11 +180,14 @@ a { color: var(--d2l-color-celestine, #006fbf); }
 	.bv-notificacao { margin: 0 7px; }
 	.d2l-navigation-s-main { display: none; }
 	.d2l-course-banner-container { margin: 0; }
-	.bv-banner { height: 175px; }
-	.bv-banner-titulo { font-size: 1.5rem; line-height: 1.8rem; margin: 15px; }
+	.bv-banner { height: 200px; }
+	.bv-banner-titulo { margin: 15px 16px; }
 	.d2l-page-main-padding { padding: 10px 15px; }
-	.d2l-page-title { font-size: 1.5rem; line-height: 1.8rem; }
-	.d2l-vtoc-container { grid-template-columns: minmax(0, 1fr); }
+	.d2l-page-title { margin-top: 6px; }
+	/* No celular o AVA mantém 2 colunas de módulos */
+	.d2l-vtoc-container { gap: .75rem; padding-inline: 0; }
+	.d2l-vtoc-module-title { max-width: 100%; font-size: .85rem; line-height: 1.2rem; }
+	.bv-vtoc-description { display: none; }
 	.d2l-widget { padding: 15px 20px 20px; }
 	.bv-aviso-titulo { font-size: 1.2rem; line-height: 1.6rem; }
 }
@@ -300,6 +303,16 @@ a { color: var(--d2l-color-celestine, #006fbf); }
 	.module-content { padding: 0 24px; }
 }
 @media (max-width: 767px) {
+	/* Celular: a gaveta da unidade cobre a barra do topo, com Voltar ⋮ ✕ (como no AVA) */
+	.sv:not(.sv-fechada) #header-left-inner {
+		position: absolute; left: 0; top: 0; z-index: 4; height: 100%; width: var(--sidebar-absolute-width); min-width: var(--sidebar-min-width);
+		border-right: 1px solid #00000029; box-shadow: 2px 0 12px #00000029;
+	}
+	.sv:not(.sv-fechada) .flyout-menu { justify-content: flex-end; padding-right: 6px; flex: 1; }
+	.sv:not(.sv-fechada) .m-module-heading { padding: 14px 16px; }
+	.sv:not(.sv-fechada) .m-module-heading .border { box-shadow: inset 0 0 0 2px #fff; }
+	.sv:not(.sv-fechada) .d2l-lesson-header { padding: 14px 14px; }
+	.sv:not(.sv-fechada) #header-right .prev-button, .sv:not(.sv-fechada) #header-right .flyout-divider { visibility: hidden; }
 	.hidden-small { display: none !important; }
 	.module-content { padding: 0 18px; }
 	#header-right .flyout-divider { padding: 0 6px; }
@@ -377,7 +390,7 @@ html.bv-embutido .bv-painel { display: none; }
 
 /* d2l-my-courses-card-grid-v2: colunas pela largura do widget (720 px = 3 colunas; celular = 1) */
 .course-card-grid { display: grid; column-gap: 15px; grid-template-columns: 100%; }
-@container (min-width: 420px) { .course-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 300px) { .course-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 600px) { .course-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container (min-width: 900px) { .course-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .bv-matricula { min-width: 0; box-sizing: border-box; height: 100%; padding-bottom: 15px; }

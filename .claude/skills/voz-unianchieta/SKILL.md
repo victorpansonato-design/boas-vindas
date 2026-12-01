@@ -26,11 +26,10 @@ Leia também, conforme a tarefa:
 | Unidade | Sentimento do aluno | Nosso tom |
 |---|---|---|
 | 1. Bem-vindo(a) à UniAnchieta | Animação misturada com insegurança | Caloroso e firme: "você está no lugar certo" |
-| 2. Sábados ao vivo | Curiosidade, "vale a pena?" | Convite energético, concreto (data, hora, tema, quem fala) |
-| 3. Quem já passou por aqui | "Será que eu dou conta?" | Próximo e verdadeiro: veteranos falando de igual para igual |
-| 4. Seu financeiro sem surpresas | Medo de cobrança inesperada | Calmo, preciso, sem letras miúdas |
-| 5. Onde pedir ajuda | Frustração quando algo trava | Prático, sem burocracia: "para isto, fale com aqui" |
-| 6. Seus benefícios | Surpresa positiva | Alegre e específico (o quê, quanto, como acessar) |
+| 2. Ajuda e financeiro | Frustração quando algo trava; medo de cobrança inesperada | Prático e calmo: "para isto, fale com aqui"; preciso, sem letras miúdas |
+| 3. Sábados ao vivo | Curiosidade, "vale a pena?" | Convite energético, concreto (data, hora, tema, quem fala) |
+| 4. Quem já passou por aqui | "Será que eu dou conta?" | Próximo e verdadeiro: veteranos falando de igual para igual |
+| 5. Seus benefícios | Surpresa positiva | Alegre e específico (o quê, quanto, como acessar) |
 
 ## Regras de escrita
 
@@ -45,7 +44,7 @@ Leia também, conforme a tarefa:
 **Canais oficiais (não invente outros)**
 - Atendimento de todas as modalidades: **Assistente Virtual**, no App Grupo Anchieta ou no Aluno Online (ícone no canto inferior direito). Ela aciona a equipe humana quando precisa. Equipe: seg. a sex., 8h às 21h30; sáb., 8h às 13h.
 - Não existe WhatsApp nem e-mail de atendimento ao aluno. Não cite coordenador de curso: dúvida de conteúdo é com o professor (ou Tutor On-line nas disciplinas digitais).
-- Atendimento presencial (só Presencial e Híbrido): prédio administrativo, ao lado do HUB.
+- Atendimento presencial (só Presencial e Híbrido): prédio administrativo, ao lado dos food trucks.
 - Financeiro: não fale de CEU, de perda de desconto nem de data de vencimento (cada aluno tem a sua).
 
 **Verbos e ações**

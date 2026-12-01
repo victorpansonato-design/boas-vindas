@@ -16,10 +16,12 @@ function pequeno() { return window.innerWidth <= 767; }
 
 function barraAberta() {
 	const v = obterEstado().barraLateralAberta;
-	if (movel()) return v === true && sessaoBarraMovel;
+	if (movel()) return sessaoBarraMovel;
 	return v === null ? true : v;
 }
 let sessaoBarraMovel = false;
+// No celular, o AVA abre a unidade com a gaveta de tópicos aberta por cima do conteúdo.
+let abrirGavetaAoEntrar = false;
 
 function alternarBarra() {
 	const aberta = barraAberta();
@@ -265,6 +267,7 @@ export function montarVisualizador(rota, entrando) {
 	}
 	if (entrando) {
 		carregandoTela = true;
+		abrirGavetaAoEntrar = movel();
 		setTimeout(() => { carregandoTela = false; import('./main.js').then((mm) => mm.desenhar()); }, 550);
 		instalarOuvintes();
 	}
@@ -274,7 +277,8 @@ export function montarVisualizador(rota, entrando) {
 	const chave = `${unidade.id}/${t.id}/${t.arquivo}`;
 	if (topicoMontado !== chave) {
 		topicoMontado = chave;
-		if (movel()) sessaoBarraMovel = false;
+		if (movel()) sessaoBarraMovel = abrirGavetaAoEntrar;
+		abrirGavetaAoEntrar = false;
 		requestAnimationFrame(() => carregarTopico(unidade, t));
 	}
 }

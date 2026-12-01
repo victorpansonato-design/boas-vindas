@@ -5,7 +5,8 @@
 ## Sistema visual (alinhado ao Aluno Online, linguagem de pós-venda)
 - Fonte Inter; títulos 700/650 com tracking negativo leve; texto 16/1.6.
 - Cores: tinta `#0c111d`, texto `#2c3341`, apoio `#575e6a`, azul da marca `#133a9e`, azul suave `#e6efff`, amarelo `#f3bb13` (só para "sua ação" e estados), superfície `#f6f8fb`, borda `#e1e5eb`. Tokens extraídos de aluno-online-cx.vercel.app (`research/aluno-online-ds.json`).
-- Cartão quase sem peso: fundo branco, borda 1px, raio 12, **sem sombra em repouso**. Só cartões clicáveis reagem ao passar o mouse.
+- Cartão **informativo**: superfície `#f6f8fb`, sem borda, sem reação ao mouse. Cartão **clicável** (`a.bv-cartao`, `button.bv-cartao`): branco, borda 1px, seta; só ele reage ao mouse. Nunca use o visual clicável em algo que não clica.
+- Largura: `.bv-topico` vai até 1200 px (preenche o painel do AVA como uma videoaula). Vídeo sozinho ocupa a largura toda.
 - Ícones: **Phosphor duotone** (MIT) em `icones.svg`, segunda camada em amarelo da marca (`--ic-2`). Logos reais de empresas em `img/marcas/` (os mesmos da página Meus benefícios).
 - Evitar as marcas de "cara de IA": etiqueta em CAIXA ALTA com espaçamento, "A · B · C", seta "→" no texto, grade de cartões idênticos, degradê decorativo, animação de entrada ao rolar.
 
@@ -18,7 +19,10 @@
 | Cartão | `.bv-cartao` (`--superficie`, `--escuro`), `.bv-cartao__topo`, `.bv-icone` | blocos de informação |
 | Lista | `ul.bv-lista > li` (ícone ou `.bv-etapa`, `.bv-lista__texto`, final) | itens paralelos ou sequência; preferir à grade de cartões |
 | Painel de ação | `section.bv-acao` + `.bv-acao__rotulo` | "Faça agora": o único bloco amarelo do tópico (só instruções e botões de link, nunca campos ou marcações) |
-| Linha do tempo | `ol.bv-linha > li[data-estado]` (gerada por `linha_tempo()`); estados `atual`, `aberta`, `futura`, `meta`, `feito`, `passo` | formato agenda: uma coluna alinhada à esquerda; desktop com a coluna "quando" à esquerda do trilho. A cor indica estado, nunca decoração. Rótulos de "quando" curtos (até ~22 caracteres) |
+| Quadros | `div.bv-quadros.bv-quadros--N > ol.bv-quadros__lista > li.bv-quadro` (gerados por `quadros()`; `linha_tempo()` é apelido) | sequências e dicas. Celular: carrossel com setas, barra e contador (o JS cria). Computador: grade. `bv-quadro--destaque` (azul, fecha a sequência) e `bv-quadro--atencao` (amarelo claro) |
+| Assistente Virtual | `section.bv-assistente` (gerada por `bloco_assistente()`) | só o print do app (inteiro, com o ícone da assistente) e o horário de atendimento (`dl.bv-horario`) |
+| Duas colunas | `.bv-dupla` (`--larga-esq`) | lado a lado a partir de 900 px |
+| Casos | `.bv-casos > .bv-caso` | casos específicos com link discreto |
 | Vídeo sozinho | `section.bv-video.bv-video--so` (gerada por `so_video()`) | tópico de vídeo: nada além do player |
 | Logo em miniatura | `img.bv-marca-mini` | aplicada pelo gerador em "Google Meet" |
 | Abas | `[data-bv-abas]` + `role=tab/tabpanel` | conteúdo alternativo; pílula ativa azul |
@@ -40,3 +44,15 @@ Os 3 cursos (Presencial, Híbrido, EAD) usam os mesmos arquivos. A modalidade ch
 
 ## Altura do iframe
 `bv.js` mede o fim de `main.bv-topico` (nunca `documentElement.scrollHeight`) e envia `{"subject":"lti.frameResize","height":N}`, o mesmo protocolo do Brightspace. Isso evita espaço branco rolável no fim do tópico.
+
+## Rodada 7: um formato por tópico (`bv-r7.css` + `bv-r7.js`)
+Regra: nenhuma estrutura se repete entre tópicos, e tudo lado a lado fica com o mesmo topo e a mesma altura.
+- U1 modalidade: cena alternável (`[data-bv-cena]`, céu de dia/noite), anel que enche (`[data-bv-anel]`), vidas (`.bv-vidas`), fases de jogo (`[data-bv-fases]`).
+- U2 ajuda: chat simulado com a assistente (`[data-bv-chat]`, respostas em `<template data-resposta>`), status "equipe on-line agora" calculado pela hora de Brasília.
+- U2 app: celular com pontos tocáveis (`[data-bv-app]`).
+- U2 financeiro: stories (`[data-bv-stories]`). U2 pagar: recibo (`.bv-recibo`) + cartões que viram (`[data-bv-virar]`).
+- U3 programação: letreiro em loop (`.bv-letreiro`) + agenda em formato de ingresso. U3 Meet: sala de espera simulada (`[data-bv-sala]`), segmento (`[data-bv-segmento]`), régua de arrastar (`[data-bv-regua]`).
+- U4 veteranos: baralho de cartas (`[data-bv-baralho]`).
+- U5 benefícios: carteira de cartões (`[data-bv-carteira]`). U5 cursos: mito ou verdade (`[data-bv-quiz]`) + vitrine de pôsteres (`[data-bv-vitrine]`). U5 Prática: marca-texto (`.bv-frases`), trilha que acende (`[data-bv-trilha]`), simulador de horas (`[data-bv-horas]`).
+- Heróis vivos: `heroi7(..., vivo)` põe uma camada animada sobre a ilustração (`digitando`, `calendario`, `cartao`, `tela`).
+Nada disso salva estado: ao recarregar, tudo volta ao começo.

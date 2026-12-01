@@ -23,49 +23,39 @@
     {
       "saida": "capa-u2",
       "modelo": "capa",
-      "plate": "p03-u2-sabado-a",
-      "numero": 2,
-      "ao_vivo": true,
-      "foco": [
-        0.55,
-        0.45
-      ]
-    },
-    {
-      "saida": "capa-u3",
-      "modelo": "capa",
-      "plate": "p04-u3-podcast-b",
-      "numero": 3,
-      "foco": [
-        0.5,
-        0.45
-      ]
-    },
-    {
-      "saida": "capa-u4",
-      "modelo": "capa",
-      "plate": "p05-u4-financeiro",
-      "numero": 4,
-      "foco": [
-        0.5,
-        0.5
-      ]
-    },
-    {
-      "saida": "capa-u5",
-      "modelo": "capa",
       "plate": "p06-u5-ajuda",
-      "numero": 5,
+      "numero": 2,
       "foco": [
         0.55,
         0.42
       ]
     },
     {
-      "saida": "capa-u6",
+      "saida": "capa-u3",
+      "modelo": "capa",
+      "plate": "p03-u2-sabado-a",
+      "numero": 3,
+      "foco": [
+        0.55,
+        0.45
+      ],
+      "ao_vivo": true
+    },
+    {
+      "saida": "capa-u4",
+      "modelo": "capa",
+      "plate": "p04-u3-podcast-b",
+      "numero": 4,
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "saida": "capa-u5",
       "modelo": "capa",
       "plate": "p07-u6-beneficios",
-      "numero": 6,
+      "numero": 5,
       "foco": [
         0.5,
         0.45
@@ -205,18 +195,17 @@
       "saida": "curso-presencial",
       "modelo": "curso",
       "plate": "p14-curso-presencial",
-      "rotulo": "Presencial",
+      "rotulo": "Comece aqui",
       "foco": [
         0.5,
         0.6
-      ],
-      "observacao": "Capa do card. O banner da página do curso Presencial é outra imagem, instalada à mão: curso-presencial-banner.webp (fonte em arte/compostas/curso-presencial-hd-fonte.png)."
+      ]
     },
     {
       "saida": "curso-hibrido",
       "modelo": "curso",
       "plate": "p15-curso-hibrido",
-      "rotulo": "Híbrido",
+      "rotulo": "Comece aqui",
       "foco": [
         0.5,
         0.52
@@ -226,7 +215,7 @@
       "saida": "curso-ead",
       "modelo": "curso",
       "plate": "p16-curso-ead",
-      "rotulo": "EAD",
+      "rotulo": "Comece aqui",
       "foco": [
         0.5,
         0.5
@@ -303,6 +292,47 @@
         0.5,
         0.45
       ]
+    },
+    {
+      "saida": "curso-presencial-banner",
+      "modelo": "banner_curso",
+      "fonte": "arte/compostas/curso-presencial-hd-fonte.png",
+      "apagar": [
+        0.072,
+        0.075,
+        0.392,
+        0.245
+      ],
+      "frase": "O essencial antes da sua primeira aula",
+      "observacao": "Foto em alta enviada pelo CX; a pílula que veio nela é apagada.",
+      "qualidade": 74
+    },
+    {
+      "saida": "curso-hibrido-banner",
+      "modelo": "banner_curso",
+      "plate": "p15-curso-hibrido",
+      "foco": [
+        0.5,
+        0.52
+      ],
+      "frase": "O essencial antes da sua primeira aula"
+    },
+    {
+      "saida": "curso-ead-banner",
+      "modelo": "banner_curso",
+      "plate": "p16-curso-ead",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "estender": {
+        "topo": 110,
+        "esquerda": 275,
+        "incl_topo": 2.1,
+        "incl_esq": 0.5,
+        "limite_x": 1500
+      },
+      "frase": "O essencial antes da sua primeira aula"
     }
   ]
 }

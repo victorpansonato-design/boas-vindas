@@ -276,7 +276,65 @@ def curso(peca):
     return img.convert('RGB'), provisoria
 
 
-MODELOS = {'capa': capa, 'banner': banner, 'recorte': recorte_simples, 'curso': curso}
+def apagar_pilula(img, caixa):
+    """Apaga a pílula que veio pronta numa foto (céu liso): cada linha vira uma
+    interpolação entre o pixel à esquerda e o pixel à direita da caixa."""
+    x0, y0, x1, y1 = caixa
+    px = img.load()
+    for y in range(y0, y1):
+        a, b = px[x0 - 6, y], px[x1 + 6, y]
+        for x in range(x0, x1):
+            t = (x - x0) / max(1, x1 - x0)
+            px[x, y] = tuple(int(a[k] + (b[k] - a[k]) * t) for k in range(3))
+    return img
+
+
+def banner_curso(peca):
+    """Banner da página do curso: a mesma foto da capa, sem pílula, com uma frase curta
+    que resume o curso. O AVA corta o banner no meio da altura (faixa larga no computador,
+    quase inteiro no celular): a frase fica numa linha só, logo acima do nome do curso."""
+    W, H = 2400, 960
+    if peca.get('fonte'):
+        base = Image.open(os.path.join(RAIZ, peca['fonte'])).convert('RGB')
+        if peca.get('apagar'):
+            fx, fy = base.width, base.height
+            x0, y0, x1, y1 = peca['apagar']
+            base = apagar_pilula(base, (int(x0 * fx), int(y0 * fy), int(x1 * fx), int(y1 * fy)))
+        img = recortar(base, W, H, tuple(peca.get('foco', (0.5, 0.5))))
+        provisoria = False
+    else:
+        plate, provisoria = carregar_plate(peca['plate'], (1536, 1024))
+        if peca.get('estender'):
+            plate = estender(plate, peca['estender'])
+        img = recortar(plate, W, H, tuple(peca.get('foco', (0.5, 0.5))))
+    img = img.convert('RGBA')
+    # véu escuro suave à esquerda, só onde a frase fica (legibilidade sobre a foto)
+    veu = Image.new('L', (W, H), 0)
+    dv = ImageDraw.Draw(veu)
+    dv.ellipse([-500, 140, 2100, 600], fill=int(peca.get('veu', 150)))
+    veu = veu.filter(ImageFilter.GaussianBlur(160))
+    img = Image.composite(Image.new('RGBA', (W, H), NOITE + (255,)), img, veu)
+    w, h = W * SS, H * SS
+    camada = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    f = fonte('Lato-Bold.ttf', 64 * SS)
+    # x: o celular corta ~340 px de cada lado da imagem (telas de 360 px): a frase começa depois disso.
+    # y: logo acima do nome do curso, dentro da faixa que o computador mostra.
+    tx, y = 420 * SS, 356 * SS
+    sombra = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).text((tx, y + 3 * SS), peca['frase'], font=f, fill=(0, 0, 0, 150), anchor='lm')
+    sombra = sombra.filter(ImageFilter.GaussianBlur(6 * SS))
+    camada = Image.alpha_composite(sombra, camada)
+    d = ImageDraw.Draw(camada)
+    d.text((tx, y), peca['frase'], font=f, fill=(255, 255, 255, 255), anchor='lm')
+    fim = tx + d.textlength(peca['frase'], font=f)
+    chevrons(d, fim + 36 * SS, y, 34 * SS, AMARELO + (255,), 8 * SS)
+    camada = camada.resize((W, H), Image.LANCZOS)
+    img.alpha_composite(camada)
+    return img.convert('RGB'), provisoria
+
+
+MODELOS = {'capa': capa, 'banner': banner, 'recorte': recorte_simples, 'curso': curso, 'banner_curso': banner_curso}
 
 
 def main():

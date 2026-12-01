@@ -51,7 +51,9 @@ conteudo/
 ## Regras
 
 0. **Tópico de vídeo é só o vídeo** (como no AVA oficial): nada acima nem abaixo do player, nem transcrição. Conteúdo complementar vai num tópico HTML separado (`so_video()` no gerador).
-0. **Nada que dependa de guardar estado**: o AVA não salva o que o aluno marca ou escreve no tópico. Proibido checklist, planejador, campos de texto, botões de escolha que "lembram". Use linha do tempo (`linha_tempo()`), listas, abas e seletor de leitura.
+0. **Nada que dependa de guardar estado**: o AVA não salva o que o aluno marca ou escreve no tópico. Proibido checklist, planejador, campos de texto, botões de escolha que "lembram". Use quadros (`quadros()`; `linha_tempo()` virou um apelido), listas, abas e seletor de leitura.
+0b. **Cartão informativo não pode parecer botão**: informativo = superfície tingida, sem borda, sem reação ao mouse. Clicável (`a`/`button`) = branco, com borda e seta ou ícone de link.
+0c. **Ocupe a largura**: o tópico vai até 1200 px, como uma videoaula do AVA. No computador, prefira lado a lado (`bv-dupla`, `bv-grade--3/4`, `bv-passos--linha`) a empilhar.
 0. **Expansões sempre animadas** (sanfona, abas, seletor): altura animada pelo `bv.js`, nunca troca instantânea.
 0. **Marcas citadas no texto ganham a logo em miniatura** (ex.: Google Meet, aplicado automaticamente pelo gerador).
 

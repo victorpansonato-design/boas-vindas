@@ -22,5 +22,6 @@ Projeto do CX do UniAnchieta: um curso "Boas-vindas" no AVA (Brightspace D2L) pa
 - Três cursos, um por modalidade: Presencial, Híbrido (nunca "semipresencial") e EAD. Conteúdo específico usa `data-so`.
 - Sempre "o UniAnchieta" (masculino). Atendimento: só Assistente Virtual (App Grupo Anchieta / Aluno Online). Sem WhatsApp/e-mail de suporte.
 - Visual: linguagem do Aluno Online (ver `ava-brightspace/references/componentes.md`). Skills de design instaladas: `frontend-design` e `design-taste-frontend`.
-- Ordem das unidades: 1 Bem-vindo(a) · 2 Sábados ao vivo · 3 Quem já passou por aqui · 4 Financeiro · 5 Onde pedir ajuda · 6 Benefícios.
+- Ordem das unidades (5, desde 01/12/2026): 1 Bem-vindo(a) · 2 Ajuda e financeiro · 3 Sábados ao vivo · 4 Quem já passou por aqui · 5 Seus benefícios.
+- O card vale para todos os semestres: nada de data fixa de semestre (início das aulas, prazos). Aponte para o Calendário Acadêmico. Exceção: a agenda dos Sábados ao vivo, que é atualizada a cada turma.
 - Repositório público no GitHub: nada de dados pessoais, credenciais ou dumps do AVA.

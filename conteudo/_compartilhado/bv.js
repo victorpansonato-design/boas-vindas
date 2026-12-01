@@ -470,16 +470,50 @@
     });
   });
 
-  /* ---------- 14b. Linha do tempo: trilho se desenha e os nós entram em sequência, uma vez ---------- */
-  $all('.bv-linha').forEach(function (l) {
-    Array.prototype.forEach.call(l.children, function (li, i) { li.style.setProperty('--i', i); });
+  /* ---------- 14b. Quadros: carrossel no celular (setas, contador e barra), grade no computador ---------- */
+  $all('.bv-quadros').forEach(function (q) {
+    var lista = q.querySelector('.bv-quadros__lista');
+    if (!lista) return;
+    var itens = Array.prototype.slice.call(lista.children);
+    itens.forEach(function (li, i) { li.style.setProperty('--i', i); });
+    var nav = doc.createElement('div');
+    nav.className = 'bv-quadros__nav';
+    nav.innerHTML = '<button type="button" class="bv-quadros__seta" aria-label="Quadro anterior"><svg class="bv-i" aria-hidden="true" style="transform:rotate(180deg)"><use href="../_compartilhado/icones.svg#caret-right"></use></svg></button>' +
+      '<span class="bv-quadros__barra" aria-hidden="true"><span></span></span><span class="bv-quadros__conta" aria-live="polite"></span>' +
+      '<button type="button" class="bv-quadros__seta" aria-label="Próximo quadro"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#caret-right"></use></svg></button>';
+    q.appendChild(nav);
+    var setas = nav.querySelectorAll('.bv-quadros__seta');
+    var barra = nav.querySelector('.bv-quadros__barra span');
+    var conta = nav.querySelector('.bv-quadros__conta');
+    function atual() {
+      var x = lista.scrollLeft, melhor = 0, dist = Infinity;
+      itens.forEach(function (li, i) { var d = Math.abs(li.offsetLeft - lista.offsetLeft - 16 - x); if (d < dist) { dist = d; melhor = i; } });
+      if (lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4) melhor = itens.length - 1;
+      return melhor;
+    }
+    function marcar() {
+      var i = atual();
+      conta.textContent = (i + 1) + '/' + itens.length;
+      barra.style.width = ((i + 1) / itens.length * 100) + '%';
+      setas[0].disabled = i === 0;
+      setas[1].disabled = i === itens.length - 1;
+    }
+    function ir(d) {
+      var i = Math.max(0, Math.min(itens.length - 1, atual() + d));
+      lista.scrollTo({ left: itens[i].offsetLeft - lista.offsetLeft - 16, behavior: reduzir ? 'auto' : 'smooth' });
+    }
+    setas[0].addEventListener('click', function () { ir(-1); });
+    setas[1].addEventListener('click', function () { ir(1); });
+    var pedido = null;
+    lista.addEventListener('scroll', function () { if (pedido) return; pedido = requestAnimationFrame(function () { pedido = null; marcar(); }); }, { passive: true });
+    marcar();
     if (reduzir) return;
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { l.classList.add('bv-linha--animar'); obs.disconnect(); } });
-      }, { threshold: 0.15 });
-      obs.observe(l);
-    } else l.classList.add('bv-linha--animar');
+        es.forEach(function (en) { if (en.isIntersecting) { q.classList.add('bv-quadros--animar'); obs.disconnect(); } });
+      }, { threshold: 0.12 });
+      obs.observe(q);
+    } else q.classList.add('bv-quadros--animar');
   });
 
   /* ---------- 15. Revelar ao rolar ---------- */
