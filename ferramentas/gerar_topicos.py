@@ -51,8 +51,10 @@ def pagina(titulo, corpo):
 '''
 
 
-def contexto(unidade, tempo):
-    return f'<p class="bv-contexto"><span>{unidade}</span><span class="bv-tempo">{I("clock", "bv-i--sm bv-i--plano")}{tempo}</span></p>'
+def contexto(unidade, tempo=''):
+    """Só a unidade. O tempo estimado saiu (01/12/2026); "Ao vivo" continua como selo."""
+    vivo = f'<span class="bv-ao-vivo">{tempo}</span>' if tempo and 'min' not in tempo else ''
+    return f'<p class="bv-contexto"><span>{unidade}</span>{vivo}</p>'
 
 
 def abertura(unidade, tempo, titulo, apoio, selo=None):
@@ -251,7 +253,7 @@ APP_PASSOS = f'''    <ol class="bv-passos bv-passos--misto">
           <a class="bv-loja" href="{APP_IOS}" target="_blank" rel="noopener"><img src="../_compartilhado/img/marcas/apple.png" alt=""><span><small>Baixar na</small>App Store</span></a>
           <a class="bv-loja" href="{APP_ANDROID}" target="_blank" rel="noopener"><img src="../_compartilhado/img/marcas/android.png" alt=""><span><small>Baixar no</small>Google Play</span></a>
         </div></div></li>
-      <li><div><strong>Entre com seu RA e sua senha</strong><span>RA é o seu número de matrícula. A senha é a mesma que você usa como aluno.</span></div></li>
+      <li><div><strong>Entre com seu RA e sua senha</strong><span>A mesma senha do AVA.</span></div></li>
     </ol>'''
 
 DISCIPLINA_DIGITAL = linha_tempo([
@@ -337,11 +339,12 @@ def heroi7(img, unidade, tempo, titulo, apoio, vivo=''):
   </header>'''
 
 
-def anel(valor, maximo, sufixo, titulo, texto):
-    return f'''    <div class="bv-anel" data-bv-anel="{valor}" data-max="{maximo}">
+def anel(valor, maximo, sufixo, titulo, texto, extra=''):
+    return f'''    <div class="bv-anel{' bv-anel--extra' if extra else ''}" data-bv-anel="{valor}" data-max="{maximo}">
       <div class="bv-anel__circ"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bv-anel__fundo" cx="60" cy="60" r="52"/><circle class="bv-anel__arco" cx="60" cy="60" r="52"/></svg><span class="bv-anel__num"><span><span data-num>{valor}</span>{sufixo}</span></span></div>
-      <div><h3>{titulo}</h3><p>{texto}</p></div>
+      <div><h3>{titulo}</h3><p>{texto}</p></div>{extra}
     </div>'''
+
 
 
 def fases(titulo, itens):
@@ -365,15 +368,64 @@ FASES_DIGITAL = fases('Como é uma disciplina digital', [
 ])
 
 
-def cena(rotulo_aria, opcoes):
-    """opcoes: (chave, icone, botao, rotulo, grande, texto)"""
+# EAD: no lugar de céu e sol, uma rede de pontos (gente estudando de qualquer lugar, ligada pelo AVA).
+# "Na prova" os pontos se juntam num alfinete: a prova é presencial, num lugar só.
+REDE_NOS = [(52, 58), (148, 34), (250, 66), (350, 38), (102, 140), (204, 128), (318, 136), (160, 214), (276, 212), (380, 196)]
+REDE_LIGA = [(0, 1), (1, 2), (2, 3), (0, 4), (1, 5), (2, 5), (2, 6), (3, 6), (4, 5), (5, 6), (4, 7), (5, 7), (5, 8), (6, 8), (6, 9), (7, 8), (8, 9)]
+REDE_ALVO = (214, 150)
+
+
+def rede_ead():
+    linhas = ''.join(f'<line x1="{REDE_NOS[a][0]}" y1="{REDE_NOS[a][1]}" x2="{REDE_NOS[b][0]}" y2="{REDE_NOS[b][1]}" style="--k:{k % 5}"/>' for k, (a, b) in enumerate(REDE_LIGA))
+    nos = ''.join(f'<g class="bv-rede__no" style="--dx:{REDE_ALVO[0] - x};--dy:{REDE_ALVO[1] - y};--k:{k}"><circle class="bv-rede__halo" cx="{x}" cy="{y}" r="15"/><circle cx="{x}" cy="{y}" r="{6 if k % 3 else 8}"/></g>' for k, (x, y) in enumerate(REDE_NOS))
+    ax, ay = REDE_ALVO
+    return f'''<svg class="bv-rede" viewBox="0 0 430 250" preserveAspectRatio="xMidYMid meet"><g class="bv-rede__linhas">{linhas}</g>{nos}<g class="bv-rede__pino"><ellipse class="bv-rede__onda" cx="{ax}" cy="{ay + 4}" rx="34" ry="10"/><g class="bv-rede__gota"><path d="M{ax} {ay}c-18-22-30-37-30-55a30 30 0 0 1 60 0c0 18-12 33-30 55z"/><circle cx="{ax}" cy="{ay - 55}" r="11"/></g></g></svg>'''
+
+
+def cena(rotulo_aria, opcoes, variante=''):
+    """opcoes: (chave, icone, botao, rotulo, grande, texto). variante='ead' troca céu/sol pela rede."""
     botoes = ''.join(f'<button type="button" data-cena-alvo="{k}" aria-pressed="false">{I(ic)}{b}</button>' for k, ic, b, *_ in opcoes)
     paineis = '\n'.join(f'''      <div class="bv-cena__info" data-cena-so="{k}"><span class="bv-cena__rotulo">{r}</span><span class="bv-cena__grande">{g}</span><p>{t}</p></div>''' for k, ic, b, r, g, t in opcoes)
-    return f'''  <section class="bv-cena" data-bv-cena aria-label="{rotulo_aria}">
-    <div class="bv-cena__ceu" aria-hidden="true"><span class="bv-cena__estrelas"></span><span class="bv-cena__astro"></span></div>
+    ceu = rede_ead() if variante == 'ead' else '<span class="bv-cena__estrelas"></span><span class="bv-cena__astro"></span>'
+    return f'''  <section class="bv-cena{' bv-cena--' + variante if variante else ''}" data-bv-cena aria-label="{rotulo_aria}">
+    <div class="bv-cena__ceu" aria-hidden="true">{ceu}</div>
     <div class="bv-cena__seletor" role="group" aria-label="Escolha">{botoes}</div>
 {paineis}
   </section>'''
+
+
+# Cartões que fazem par com o anel: um desenho à esquerda que explica a regra sem palavras.
+# TENTATIVAS: 3 barras (1ª, 2ª, 3ª tentativa); a mais alta ganha o selo "vale esta" = vale a maior nota.
+TENTATIVAS = ('<div class="bv-tent" aria-hidden="true">'
+              + ''.join(f'<div class="bv-tent__col{" bv-tent__col--maior" if k == 1 else ""}" style="--h:{h};--k:{k}">'
+                        + ('<b>Vale esta</b>' if k == 1 else '') + f'<i></i><span>{k + 1}ª</span></div>'
+                        for k, h in enumerate((56, 92, 72)))
+              + '</div>')
+# ONDE_PROVA (Presencial): as provas acontecem em dois lugares; os dois quadros se revezam no destaque.
+ONDE_PROVA = ('<div class="bv-onde-prova" aria-hidden="true">'
+              f'<div class="bv-onde-prova__q" style="--k:0">{I("chalkboard-teacher")}<span>Em sala</span></div>'
+              f'<div class="bv-onde-prova__q" style="--k:1">{I("laptop")}<span>No AVA</span></div>'
+              '</div>')
+# PRAZOS (EAD): atividades da disciplina sendo entregues uma de cada vez, em sequência.
+PRAZOS = ('<div class="bv-prazos" aria-hidden="true">'
+          + ''.join(f'<div class="bv-prazos__item" style="--k:{k}"><span class="bv-prazos__check"></span><span class="bv-prazos__barra"></span></div>' for k in range(4))
+          + '</div>')
+
+
+# MINHAS_DISC (EAD): miniatura da página inicial do AVA com as disciplinas aparecendo em "Minhas Disciplinas".
+MINHAS_DISC = ('<div class="bv-minhas" aria-hidden="true">'
+               '<div class="bv-minhas__topo"><i class="bv-minhas__menu"></i><span class="bv-minhas__icones"><i></i><i></i></span><i class="bv-minhas__eu"></i></div>'
+               '<img class="bv-minhas__banner" src="../_compartilhado/img/ava-mini-banner.webp" alt="">'
+               '<div class="bv-minhas__painel"><span class="bv-minhas__titulo">Minhas Disciplinas</span><div class="bv-minhas__grade">'
+               + ''.join(f'<span class="bv-minhas__card" style="--k:{k}"><img src="../_compartilhado/img/ava-mini-card-{k + 1}.webp" alt=""><b></b><b></b></span>' for k in range(4))
+               + '</div></div></div>')
+
+
+def regra(visual, titulo, texto, extra='', branco=False):
+    return f'''    <div class="bv-regra{' bv-regra--branco' if branco else ''}">
+      {visual}
+      <div><h3>{titulo}</h3><p>{texto}</p>{extra}</div>
+    </div>'''
 
 
 def vidas(titulo, texto, extra=''):
@@ -394,7 +446,7 @@ def u1():
     for m, nome in (('presencial', 'o presencial'), ('hibrido', 'o híbrido'), ('ead', 'o EAD')):
         salvar(f'u1-bem-vindo/02-video-modalidade-{m}.html', pagina(f'{nome[2:].capitalize() if m != "ead" else "EAD"} em 1 minuto', so_video(f'Vídeo sobre {nome}')))
 
-    prova_digital = vidas('Prova das disciplinas digitais: 3 tentativas', 'On-line, aqui no AVA, no período do Calendário Acadêmico. Vale a maior nota. O aviso chega pelo e-mail do AVA.')
+    prova_digital = regra(TENTATIVAS, 'Prova das disciplinas digitais: 3 tentativas', 'On-line, aqui no AVA, no período do Calendário Acadêmico. Vale a maior nota. O aviso chega pelo e-mail do AVA.')
 
     corpo = '\n\n'.join([
         abertura('Unidade 1', '3 min', 'Como funciona o presencial', 'Aulas no UniAnchieta de segunda a sexta e algumas disciplinas digitais, feitas aqui no AVA (o ambiente on-line das suas disciplinas).', 'chalkboard-teacher'),
@@ -403,7 +455,7 @@ def u1():
             ('noite', 'moon', 'Noturno', 'Turno noturno, de segunda a sexta', '19h10 às 22h40', 'O turno e os dias dependem da sua grade curricular e da sua turma.'),
         ]),
         '  <div class="bv-dupla bv-cel-deslize">\n' + anel(75, 100, '%', 'Presença mínima para ser aprovado', 'Vale nas disciplinas presenciais e nas remotas (ao vivo pelo Google Meet). As disciplinas digitais não têm controle de frequência.')
-        + '\n' + vidas('Provas: em sala e no AVA', 'Nas disciplinas presenciais, provas e trabalhos são em sala, nas datas que o professor informar.', '<p>Nas digitais, a prova é on-line, aqui no AVA: <strong style="color:#fff">3 tentativas</strong>, vale a maior nota. O aviso chega pelo e-mail do AVA.</p>') + '\n  </div>',
+        + '\n' + regra(ONDE_PROVA, 'Provas: em sala e no AVA', 'Nas disciplinas presenciais, provas e trabalhos são em sala, nas datas que o professor informar.', '<p>Nas digitais, a prova é on-line, aqui no AVA: <strong>3 tentativas</strong>, vale a maior nota. O aviso chega pelo e-mail do AVA.</p>') + '\n  </div>',
         FASES_DIGITAL,
         CALENDARIO_LINHA,
         rodape('fim', 'Concluir a Unidade 1'),
@@ -431,9 +483,9 @@ def u1():
         cena('Estudo e prova no EAD', [
             ('dia', 'clock', 'No dia a dia', 'Estudo', 'No seu ritmo', 'Conteúdos, vídeos e atividades ficam aqui no AVA. Dá para estudar pelo celular, em blocos curtos. As aulas ao vivo pelo Google Meet ficam gravadas.'),
             ('prova', 'map-pin', 'Na prova', 'Prova final', 'Presencial', 'Na sede do UniAnchieta ou no seu polo, nas datas do Calendário Acadêmico.'),
-        ]),
-        '  <div class="bv-dupla bv-cel-deslize">\n' + anel(48, 48, 'h', 'Tutor On-line responde em até 48 horas', 'Ele corrige atividades e tira dúvidas pelo AVA, sem contar fins de semana e feriados.')
-        + '\n' + vidas('Atividades que valem nota', '"Agora é com você!" e "Ficou claro?!" ao longo da disciplina. Cada uma tem prazo: não deixe acumular.') + '\n  </div>',
+        ], 'ead'),
+        '  <div class="bv-dupla bv-cel-deslize">\n' + regra(MINHAS_DISC, 'Suas disciplinas ficam aqui no AVA', 'Na página inicial, em <strong>Minhas Disciplinas</strong>. Em cada uma você encontra o conteúdo, as atividades e as aulas ao vivo.', branco=True)
+        + '\n' + regra(PRAZOS, 'Atividades que valem nota', '"Agora é com você!" e "Ficou claro?!" ao longo da disciplina. Cada uma tem prazo: não deixe acumular.') + '\n  </div>',
         FASES_DIGITAL.replace('Como é uma disciplina digital', 'Como é uma disciplina'),
         CALENDARIO_LINHA,
         rodape('fim', 'Concluir a Unidade 1'),
@@ -474,7 +526,7 @@ def u2():
       <ol class="bv-ana__passos">
         <li><b>1</b><span><strong>Abra o app ou o Aluno Online</strong>Entre com seu RA (número de matrícula) e sua senha.</span></li>
         <li><b>2</b><span><strong>Toque na Ana</strong>O ícone dela fica no canto inferior direito da tela.</span></li>
-        <li><b>3</b><span><strong>Escolha um assunto ou escreva</strong>Tenha seu RA e seu CPF por perto.</span></li>
+        <li><b>3</b><span><strong>Escolha um assunto ou escreva</strong>Toque numa sugestão ou conte sua dúvida com suas palavras.</span></li>
       </ol>
     </div>
   </section>'''
@@ -483,7 +535,7 @@ def u2():
         f'<li data-dia="{d}"' + ('' if f else ' class="bv-fechado"') + '><span class="bv-expediente__trilho">'
         + (f'<i style="--ini:{i};--fim:{f}"></i>' if f else '') + f'</span><b>{n}</b></li>' for d, n, i, f in dias)
     semana = f'''  <section class="bv-expediente" aria-labelledby="expediente-titulo">
-    <div class="bv-expediente__topo"><h2 id="expediente-titulo">Horário da equipe de atendimento</h2><span class="bv-status bv-status--claro" data-bv-status-equipe><span data-texto>Equipe de atendimento</span></span></div>
+    <div class="bv-expediente__topo"><h2 id="expediente-titulo">Horário da equipe de atendimento</h2></div>
     <div class="bv-expediente__corpo">
       <ol class="bv-expediente__dias" data-bv-expediente aria-hidden="true">{colunas}</ol>
       <dl class="bv-expediente__resumo">
@@ -494,7 +546,9 @@ def u2():
     </div>
     <p class="bv-pequeno">Horário de Brasília.</p>
   </section>'''
-    secretaria = f'''  <section class="bv-pin bv-pin--secretaria" data-so="presencial hibrido" aria-labelledby="secretaria-titulo"><span class="bv-pin__icone">{I("buildings")}</span><div><span class="bv-pin__rotulo">Atendimento presencial</span><h2 id="secretaria-titulo">Prefere falar pessoalmente? Vá à Secretaria</h2><p>Ela fica no <strong>prédio administrativo, ao lado dos food trucks</strong>, no campus do UniAnchieta.</p></div></section>'''
+    # Diagrama com ícones (não é desenho do prédio real: não há foto pública para conferir a aparência)
+    food_truck = '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10h32v24H4z" fill="#133a9e"/><path d="M36 16h12l10 10v8H36z" fill="#1f4fc4"/><path d="M40 19h7l6 7H40z" fill="#cfe0ff"/><path d="M8 14h24v8H8z" fill="#f3bb13"/><path d="M4 8h32l-3-5H7z" fill="#e5484d"/><circle cx="14" cy="36" r="5" fill="#0c111d"/><circle cx="14" cy="36" r="2" fill="#fff"/><circle cx="48" cy="36" r="5" fill="#0c111d"/><circle cx="48" cy="36" r="2" fill="#fff"/></svg>'
+    secretaria = f'''  <section class="bv-pin bv-pin--secretaria" data-so="presencial hibrido" aria-labelledby="secretaria-titulo"><div class="bv-sec-cena" aria-hidden="true"><span class="bv-sec-cena__predio"><span class="bv-pin__icone">{I("buildings")}</span>{I("buildings")}<small>Prédio administrativo</small></span><span class="bv-sec-cena__ao-lado"></span><span class="bv-sec-cena__truck">{food_truck}<small>Food trucks</small></span></div><div><span class="bv-pin__rotulo">Atendimento presencial</span><h2 id="secretaria-titulo">Prefere falar pessoalmente? Vá à Secretaria</h2><p>Ela fica no <strong>prédio administrativo, ao lado dos food trucks</strong>, no campus do UniAnchieta. Leve seu <strong>RA</strong> e seu <strong>CPF</strong>.</p></div></section>'''
     rotas = [
         ('chalkboard-teacher', 'Dúvida de conteúdo ou de atividade', 'Fale com o professor. Nas disciplinas digitais, mande mensagem ao <strong>Tutor On-line</strong> pelo AVA: ele responde em até 48 horas.', ''),
         ('file-text', 'Documento ou declaração', 'Peça e acompanhe em <strong>Solicitação de serviços</strong>, no Aluno Online.', f'<a class="bv-rota__link" href="{SOLICITACOES}" target="_blank" rel="noopener">Pedir um documento{I("arrow-square-out")}</a>'),
@@ -519,7 +573,7 @@ def u2():
 
     # 2. App: celular com pontos tocáveis
     pontos = [
-        ('Assistente Virtual', 94.5, 81.5, 'Toque nela para tirar dúvidas. Se precisar, ela chama a equipe de atendimento.', ''),
+        ('Ana, a Assistente Virtual', 94.5, 81.5, 'Toque nela para tirar dúvidas. Se precisar, ela chama a equipe de atendimento.', ''),
         ('Cobranças a Pagar', 22.1, 52.6, 'Valores, vencimentos e pagamento com Pix ou boleto.', ''),
         ('Contratos', 45.0, 52.6, 'As condições da sua bolsa ou do seu desconto.', ''),
         ('Notas e Faltas', 67.8, 52.6, 'Suas notas e faltas em cada disciplina.', ''),
@@ -527,8 +581,10 @@ def u2():
         ('Horários', 46.5, 89.2, 'Suas aulas da semana, com prédio e sala.', 'presencial hibrido'),
         ('Ouvidoria', 93.5, 6.2, 'Para quando o atendimento não resolveu. Tenha o número do protocolo.', ''),
     ]
+    # foco da lupa (centro do ícone + rótulo no print 540x1173), na mesma ordem dos pontos
+    focos = [(.881, .863), (.155, .598), (.385, .598), (.615, .598), (.845, .598), (.39, .949), (.87, .097)]
     so = lambda s: f' data-so="{s}"' if s else ''
-    botoes_pontos = '\n'.join(f'''        <button type="button" class="bv-ponto-app" style="left:{x}%;top:{y}%" aria-label="{t}"{so(s)}>{n}<template><h3>{t}</h3><p>{d}</p></template></button>''' for n, (t, x, y, d, s) in enumerate(pontos, 1))
+    botoes_pontos = '\n'.join(f'''        <button type="button" class="bv-ponto-app" style="left:{x}%;top:{y}%" data-lupa="{focos[n - 1][0]},{focos[n - 1][1]}" aria-label="{t}"{so(s)}>{n}<template><h3>{t}</h3><p>{d}</p></template></button>''' for n, (t, x, y, d, s) in enumerate(pontos, 1))
     chips = ''.join(f'<button type="button"{so(s)}><b>{n}</b>{t}</button>' for n, (t, x, y, d, s) in enumerate(pontos, 1))
     corpo = '\n\n'.join([
         abertura('Unidade 2', '2 min', 'Tenha o App Grupo Anchieta no celular', 'Horários, boletos, atendimento e Prática Extensionista: o dia a dia da faculdade cabe no app.').replace('<header class="bv-abertura">', '<header class="bv-abertura">\n    <img class="bv-app-ic" src="../_compartilhado/img/app-grupo-anchieta.png" alt="Ícone do App Grupo Anchieta">'),
@@ -542,7 +598,7 @@ def u2():
       <div class="bv-secao"><h2>Toque nos pontos amarelos</h2><p class="bv-pequeno">É a tela inicial do app. Cada ponto mostra o que tem ali.</p></div>
       <div class="bv-app__lista">{chips}</div>
       <div class="bv-app__detalhe" aria-live="polite"></div>
-      <div class="bv-secao"><h3>Ainda não tem o app?</h3><p class="bv-pequeno">Baixe e entre com seu RA (número de matrícula) e a senha que você usa como aluno.</p>
+      <div class="bv-secao"><h3>Ainda não tem o app?</h3><p class="bv-pequeno">Baixe e entre com seu RA e sua senha. A senha é uma só para tudo: AVA, app, Aluno Online e e-mails do UniAnchieta.</p>
         <div class="bv-lojas">
           <a class="bv-loja" href="{APP_IOS}" target="_blank" rel="noopener"><img src="../_compartilhado/img/marcas/apple.png" alt=""><span><small>Baixar na</small>App Store</span></a>
           <a class="bv-loja" href="{APP_ANDROID}" target="_blank" rel="noopener"><img src="../_compartilhado/img/marcas/android.png" alt=""><span><small>Baixar no</small>Google Play</span></a>
@@ -556,14 +612,50 @@ def u2():
     salvar('u2-ajuda-e-financeiro/02-app-grupo-anchieta.html', pagina('Tenha o app no celular', corpo))
 
     # 3. Financeiro em stories
+    # Arte de cada story. Valores, nomes, datas e códigos são falsos e aparecem borrados:
+    # a tela é redesenhada (não é print), então nenhum dado real vai para o AVA nem para o GitHub.
+    borrado = lambda t: f'<span class="bv-borrado">{t}</span>'
+    meses = ''.join(f'<i class="{"bv-cob__mes--vence" if k == 11 else ""}"></i>' for k in range(12))
+    arte_cobrancas = f'''<div class="bv-cob">
+          <div class="bv-cob__topo"><i class="bv-cob__voltar"></i><b>Financeiro</b><span class="bv-cob__eu"></span></div>
+          <p class="bv-cob__titulo">Cobranças em aberto</p>
+          <div class="bv-cob__card">
+            <div class="bv-cob__linha"><i class="bv-cob__check"></i><b>Mensalidade</b></div>
+            <span class="bv-cob__dado">Vence em {borrado("00/00/0000")}</span>
+            <span class="bv-cob__dado">Código {borrado("0000000")}</span>
+            <div class="bv-cob__rodape"><b class="bv-cob__valor">R$ {borrado("000,00")}</b><span class="bv-cob__pagar">{I("wallet")}Pagar</span></div>
+          </div>
+          <p class="bv-cob__titulo">Meses do ano</p>
+          <div class="bv-cob__meses">{meses}</div>
+        </div>'''
+    linhas = lambda n, cls='': ''.join(f'<i class="{cls}" style="--w:{w}%"></i>' for w in [92, 100, 84, 96, 70][:n])
+    arte_contrato = f'''<div class="bv-contrato">
+          <div class="bv-contrato__topo"><b>Grupo<br>Anchieta</b><span>{linhas(2)}</span></div>
+          <div class="bv-contrato__campos">{linhas(4)}</div>
+          <div class="bv-contrato__quadro"><span>Curso {borrado("Bacharelado")}</span><span>Modalidade {borrado("Presencial")}</span></div>
+          <p class="bv-contrato__bolsa"><mark>Bolsa de estudos: {borrado("00")}%</mark></p>
+          <div class="bv-contrato__campos">{linhas(3)}</div>
+          <svg class="bv-contrato__assina" viewBox="0 0 120 30"><path d="M4 22c10-14 16-16 18-8s-6 10 0 4 12-18 16-10-4 14 4 8 10-12 16-6 6 8 14 2 14-8 22-4" fill="none" stroke="#133a9e" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>'''
+    arte_reajuste = '''<div class="bv-folhinha">
+          <div class="bv-folhinha__pagina bv-folhinha__pagina--atras"><small>janeiro</small><b>JAN</b></div>
+          <div class="bv-folhinha__pagina bv-folhinha__pagina--vira"><small>dezembro</small><b>DEZ</b></div>
+          <span class="bv-folhinha__selo">1x por ano</span>
+        </div>'''
+    arte_ana = '''<div class="bv-story-ana">
+          <span class="bv-story-ana__onda"></span>
+          <img src="../_compartilhado/img/assistente-ana.webp" alt="">
+          <span class="bv-story-ana__balao">Como posso ajudar?</span>
+        </div>'''
+    artes = {'a': arte_cobrancas, 'b': arte_contrato, 'c': arte_reajuste, 'd': arte_ana}
     stories = [
-        ('a', 'receipt', 'Boletos', 'Onde ficam seus boletos', f'No app, em {caminho("Cobranças a Pagar")}. No Aluno Online, em {caminho("Cobranças e Boletos")}. Lá você vê valores e vencimentos, paga e pode mudar o dia de vencimento padrão.', link_ext(ALUNO_ONLINE, 'Abrir o Aluno Online')),
+        ('a', 'receipt', 'Boletos', 'Onde ficam seus boletos', f'No app e no Aluno Online, em {caminho("Cobranças a Pagar")}. Lá você vê valores e vencimentos, paga e pode mudar o dia de vencimento padrão.', link_ext(ALUNO_ONLINE, 'Abrir o Aluno Online')),
         ('b', 'tag', 'Bolsas', 'Sua bolsa ou seu desconto', f'As condições estão no seu contrato. No app, toque em {caminho("Contratos")}, na tela inicial.', link_ext(CONTRATOS, 'Ver meu contrato')),
         ('c', 'calendar-check', 'Reajuste', 'Reajuste: só em janeiro', 'O valor é reajustado <strong>uma vez por ano, sempre em janeiro</strong>, em todas as modalidades. O índice está no seu contrato.', link_ext(CONTRATOS, 'Ver meu contrato')),
-        ('d', 'headset', 'Dúvidas', 'Ficou alguma dúvida?', 'Fale com a Assistente Virtual, no canto inferior direito do app. Tenha seu RA e seu CPF por perto.', ''),
+        ('d', 'headset', 'Dúvidas', 'Ficou alguma dúvida?', 'Fale com a Ana, a Assistente Virtual. Ela fica no canto inferior direito do app e do Aluno Online.', ''),
     ]
     bolhas = ''.join(f'<button type="button"><span><i>{I(ic)}</i></span>{rot}</button>' for _, ic, rot, *_ in stories)
-    slides = '\n'.join(f'''        <section class="bv-story bv-story--{c}" aria-label="{rot}"><div class="bv-story__arte" aria-hidden="true">{I(ic)}</div><small>{n} de {len(stories)} · {rot}</small><h3>{t}</h3><p>{x}</p>{b}</section>''' for n, (c, ic, rot, t, x, b) in enumerate(stories, 1))
+    slides = '\n'.join(f'''        <section class="bv-story bv-story--{c}" aria-label="{rot}"><div class="bv-story__arte" aria-hidden="true">{artes[c]}</div><small>{n} de {len(stories)} · {rot}</small><h3>{t}</h3><p>{x}</p>{b}</section>''' for n, (c, ic, rot, t, x, b) in enumerate(stories, 1))
     corpo = '\n\n'.join([
         heroi7('heroi-u4-financeiro.webp', 'Unidade 2', '1 min', 'Seu financeiro sem surpresas', 'Boletos, bolsa, reajuste e atendimento em 4 stories.', 'calendario'),
         f'''  <section class="bv-dupla bv-fin" style="align-items:center">
@@ -571,7 +663,6 @@ def u2():
       <h2>Seu financeiro em 4 stories</h2>
       <p class="bv-apoio">Toque nas bolinhas para escolher um assunto, ou nas laterais da tela para avançar e voltar. Segure para pausar.</p>
       <div class="bv-stories__bolhas" style="justify-content:flex-start" data-bolhas-externas>{bolhas}</div>
-      <div class="bv-aviso" style="margin-top:8px">{I("identification-card")}<p>Ao pedir atendimento, tenha seu <strong>RA</strong> (número de matrícula) e seu <strong>CPF</strong> por perto.</p></div>
     </div>
     <div class="bv-stories" data-bv-stories>
       <div class="bv-stories__tela" tabindex="0" aria-label="Stories do financeiro. Use as setas do teclado para avançar e voltar.">
@@ -601,7 +692,7 @@ def u2():
       <div class="bv-recibo__topo"><b>PASSO A PASSO</b>{APP_IC.replace('class="bv-passo-ic"', 'class=""')}</div>
       <ol>
         <li><div><strong>Abra o App Grupo Anchieta</strong><span>Ou o Aluno Online, no computador. Entre com seu RA e sua senha.</span></div></li>
-        <li><div><strong>Toque em Cobranças a Pagar</strong><span>Fica na tela inicial. No Aluno Online, o nome é Cobranças e Boletos.</span></div></li>
+        <li><div><strong>Toque em Cobranças a Pagar</strong><span>Fica na tela inicial do app. No Aluno Online, o nome é o mesmo.</span></div></li>
         <li><div><strong>Escolha a parcela e pague</strong><span>Com Pix ou com o código de barras do boleto, no app do seu banco.</span></div></li>
       </ol>
     </section>
@@ -609,14 +700,14 @@ def u2():
     <div class="bv-viradas">
 {virar('', 'qr-code', 'Pix', 'no mesmo dia', 'O pagamento aparece rapidinho.')}
 {virar('bv-virar--b', 'barcode', 'Boleto', 'em até 2 dias úteis', 'Sem contar sábado, domingo e feriado.')}
-      <div class="bv-viradas__extra">{I("calendar-dots")}<span><strong>Quer outro dia de vencimento?</strong> Mude o padrão em Cobranças a Pagar (app) ou Cobranças e Boletos (Aluno Online).</span></div>
+      <div class="bv-viradas__extra">{I("calendar-dots")}<span><strong>Quer outro dia de vencimento?</strong> Mude o padrão em Cobranças a Pagar, no app ou no Aluno Online.</span></div>
     </div>
   </div>''',
         f'''  <section class="bv-conversa" aria-labelledby="titulo-conversa">
     <div style="display:grid;gap:8px">
       <h2 id="titulo-conversa">Precisa conversar sobre um pagamento?</h2>
-      <p>Imprevisto acontece. Quanto antes você falar com a gente, mais fácil encontrar uma saída. Fale com a <strong>Assistente Virtual</strong>, no canto inferior direito do app, com seu RA e seu CPF por perto.</p>
-      <p class="bv-pequeno" style="color:rgba(255,255,255,.7)">Já falou com o atendimento e não resolveu? A <a href="{OUVIDORIA}" target="_blank" rel="noopener">Ouvidoria</a> acompanha o seu caso.</p>
+      <p>Imprevisto acontece. Quanto antes você falar com a gente, mais fácil encontrar uma saída. Fale com a <strong>Ana</strong>, no canto inferior direito do app.</p>
+      <p class="bv-pequeno">Já falou com o atendimento e não resolveu? A <a href="{OUVIDORIA}" target="_blank" rel="noopener">Ouvidoria</a> acompanha o seu caso.</p>
     </div>
     <div>{link_ext(ALUNO_ONLINE, 'Conferir meu próximo boleto')}</div>
   </section>''',
@@ -648,42 +739,15 @@ def u3():
     ])
     salvar('u3-sabados-ao-vivo/01-programacao.html', pagina('Programação dos sábados', corpo))
 
-    passos_cel = '''        <li><div><strong>Instale o app Google Meet</strong><span>Na Play Store (Android) ou na App Store (iPhone).</span></div></li>
-        <li><div><strong>Adicione a conta do UniAnchieta</strong><span>Toque na sua foto, no canto de cima, e em "Adicionar conta". Use o e-mail e a senha acima.</span></div></li>
+    copiar_email = f'<div class="bv-copiavel"><span class="bv-valor">seuRA@escolas.anchieta.br</span><button type="button" class="bv-copiar" data-bv-copiar="@escolas.anchieta.br">{I("copy")}Copiar final</button></div>'
+    passos_cel = f'''        <li><div><strong>Instale o app Google Meet</strong><span>Na Play Store (Android) ou na App Store (iPhone).</span></div></li>
+        <li><div><strong>Adicione a conta do UniAnchieta</strong><span>Toque na sua foto, no canto de cima, e em "Adicionar conta". Use o e-mail abaixo e a mesma senha do AVA.</span></div></li>
         <li><div><strong>No sábado, toque em "Entrar no Meet"</strong><span>O botão fica na programação e abre 10 minutos antes do início.</span></div></li>'''
-    passos_pc = '''        <li><div><strong>Abra o navegador</strong><span>Chrome, Edge, Firefox ou Safari. Acesse <a href="https://meet.google.com" target="_blank" rel="noopener">meet.google.com</a>.</span></div></li>
-        <li><div><strong>Entre com a conta do UniAnchieta</strong><span>Clique na sua foto, no canto superior direito, e em "Adicionar conta".</span></div></li>
+    passos_pc = f'''        <li><div><strong>Abra o navegador</strong><span>Chrome, Edge, Firefox ou Safari. Acesse <a href="https://meet.google.com" target="_blank" rel="noopener">meet.google.com</a>.</span></div></li>
+        <li><div><strong>Entre com a conta do UniAnchieta</strong><span>Clique na sua foto, no canto superior direito, e em "Adicionar conta". Use o e-mail abaixo e a mesma senha do AVA.</span></div></li>
         <li><div><strong>No sábado, clique em "Entrar no Meet"</strong><span>O botão fica na programação e abre 10 minutos antes do início.</span></div></li>'''
-    regua = [
-        ('download-simple', 'Antes de sábado', 'Faça o teste', 'Instale o Google Meet ou abra no navegador e entre com seu e-mail @escolas.anchieta.br.'),
-        ('calendar-dots', 'Na véspera', 'Prepare-se', 'Adicione o encontro à sua agenda pela programação e separe um fone de ouvido.'),
-        ('video-camera', '10 min antes', 'Entre na sala', 'O botão "Entrar no Meet" é liberado na programação.'),
-        ('chats-circle', 'Durante', 'Participe', 'Mande suas perguntas no chat. A câmera é opcional.'),
-        ('film-strip', 'Depois', 'Reveja quando quiser', 'A gravação fica disponível na programação.'),
-    ]
-    passos_regua = '\n'.join(f'''      <div class="bv-regua__passo"><span class="bv-icone">{I(ic)}</span><div><h3>{t}</h3><p>{x}</p></div></div>''' for ic, q, t, x in regua)
-    marcas = ''.join(f'<span>{q}</span>' for ic, q, t, x in regua)
     corpo = '\n\n'.join([
-        abertura('Unidade 3', '2 min', 'Como entrar no Google Meet', 'Faça o teste antes de sábado. Leva 2 minutos e evita sufoco na hora do encontro.', 'video-camera'),
-        f'''  <section class="bv-sala" data-bv-sala aria-label="Simulação da tela de entrada do Google Meet">
-    <div class="bv-sala__video">
-      <div class="bv-sala__avatar">{I("user-circle").replace('class="bv-i"', 'class="bv-i" style="width:56px;height:56px"')}</div>
-      <div class="bv-sala__cam"><span>Sua câmera aparece aqui</span></div>
-      <span class="bv-sala__nome">Você</span>
-      <span class="bv-sala__onda" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="bv-sala__botoes">
-        <button type="button" data-alterna="mic" aria-pressed="false" aria-label="Microfone">{I("microphone")}</button>
-        <button type="button" data-alterna="cam" aria-pressed="false" aria-label="Câmera">{I("video-camera")}</button>
-      </div>
-    </div>
-    <div class="bv-sala__lado">
-      <h2>Pronto para participar?</h2>
-      <p class="bv-sala__dica">É assim que o Google Meet aparece antes de entrar. Teste os botões: a câmera é opcional.</p>
-      <div class="bv-copiavel"><span class="bv-valor">seuRA@escolas.anchieta.br</span><button type="button" class="bv-copiar" data-bv-copiar="@escolas.anchieta.br">{I("copy")}Copiar final</button></div>
-      <p class="bv-pequeno">Entre com esta conta. RA é o seu número de matrícula. A senha é a mesma do Portal do Aluno.</p>
-      <button type="button" class="bv-sala__entrar" data-entrar>Participar agora</button>
-    </div>
-  </section>''',
+        abertura('Unidade 3', '', 'Como entrar no Google Meet', 'Faça o teste antes de sábado e evite sufoco na hora do encontro.', 'video-camera'),
         f'''  <section class="bv-segmento" data-bv-segmento aria-labelledby="titulo-como-entrar">
     <h2 id="titulo-como-entrar">Como entrar</h2>
     <div class="bv-segmento__opcoes" role="group" aria-label="Escolha o aparelho"><span class="bv-segmento__pilula" aria-hidden="true"></span><button type="button">{I("device-mobile")}Pelo celular</button><button type="button">{I("desktop")}Pelo computador</button></div>
@@ -693,18 +757,36 @@ def u3():
     <ol class="bv-passos bv-passos--linha" data-seg="1" hidden>
 {passos_pc}
     </ol>
+    <div class="bv-conta-meet"><span class="bv-conta-meet__rotulo">{I("envelope-simple")}Sua conta no Meet</span>{copiar_email}</div>
   </section>''',
-        f'''  <section class="bv-regua" data-bv-regua aria-labelledby="titulo-regua">
-    <h2 id="titulo-regua">Do teste ao encontro</h2>
-{passos_regua}
-    <input type="range" min="0" max="{len(regua) - 1}" step="1" value="0" aria-label="Arraste para ver cada momento">
-    <div class="bv-regua__marcas">{marcas}</div>
+        # A sala deixou de ter "Participar agora" (parecia que a pessoa tinha entrado de verdade).
+        # Agora ela mostra como é estar no encontro: câmera e microfone são opcionais, e dá para testar aqui.
+        f'''  <section class="bv-sala" data-bv-sala aria-labelledby="titulo-sala">
+    <div class="bv-sala__video" aria-hidden="true">
+      <div class="bv-sala__avatar">{I("user-circle").replace('class="bv-i"', 'class="bv-i" style="width:56px;height:56px"')}</div>
+      <div class="bv-sala__cam"><span>Sua câmera aparece aqui</span></div>
+      <span class="bv-sala__nome">Você</span>
+      <span class="bv-sala__onda"><i></i><i></i><i></i></span>
+    </div>
+    <div class="bv-sala__lado">
+      <h2 id="titulo-sala">Na hora do encontro, sem pressão</h2>
+      <ul class="bv-sala__lista">
+        <li>{I("video-camera")}<span><strong>Câmera e microfone são opcionais.</strong> Dá para só assistir.</span></li>
+        <li>{I("chats-circle")}<span><strong>Perguntas vão pelo chat</strong>, e o especialista responde ao vivo.</span></li>
+        <li>{I("film-strip")}<span><strong>Perdeu?</strong> A gravação aparece na programação.</span></li>
+      </ul>
+      <div class="bv-sala__botoes" role="group" aria-label="Teste os botões">
+        <button type="button" data-alterna="mic" aria-pressed="false" aria-label="Desligar microfone">{I("microphone")}</button>
+        <button type="button" data-alterna="cam" aria-pressed="false" aria-label="Desligar câmera">{I("video-camera")}</button>
+        <span class="bv-sala__teste">Teste os botões: é assim que eles funcionam no Meet.</span>
+      </div>
+    </div>
   </section>''',
         f'''  <details class="bv-sanfona">
     <summary>{I("question")}Não consegui entrar. E agora?</summary>
     <div class="bv-sanfona__corpo">
       <p>Confira se o e-mail termina em <strong>@escolas.anchieta.br</strong> (e não @gmail.com).</p>
-      <p>Se a senha não funcionar, fale com a <strong>Assistente Virtual</strong> no App Grupo Anchieta ou no Aluno Online, pelo ícone no canto inferior direito.</p>
+      <p>Se a senha não funcionar, fale com a <strong>Ana</strong>, no App Grupo Anchieta ou no Aluno Online, pelo ícone no canto inferior direito.</p>
     </div>
   </details>''',
         rodape('fim', 'Concluir a Unidade 3'),
@@ -781,6 +863,65 @@ PLANTA = ('''  <figure class="bv-planta" aria-hidden="true">
   </figure>''')
 
 
+# As 17 ODS da ONU (nomes oficiais em português e cores oficiais).
+# A "ideia de projeto" é só inspiração: os projetos de verdade saem no edital de cada semestre.
+ODS = [
+    ('#E5243B', 'Erradicação da pobreza', 'Oficina de educação financeira para famílias do bairro.'),
+    ('#DDA63A', 'Fome zero e agricultura sustentável', 'Horta comunitária numa escola ou associação de moradores.'),
+    ('#4C9F38', 'Saúde e bem-estar', 'Campanha de prevenção e cuidados com a saúde na comunidade.'),
+    ('#C5192D', 'Educação de qualidade', 'Reforço escolar ou aulas de informática para crianças e adultos.'),
+    ('#FF3A21', 'Igualdade de gênero', 'Roda de conversa sobre mulheres no mercado de trabalho.'),
+    ('#26BDE2', 'Água potável e saneamento', 'Campanha contra o desperdício de água nas escolas.'),
+    ('#FCC30B', 'Energia limpa e acessível', 'Guia de economia de energia para pequenos comércios.'),
+    ('#A21942', 'Trabalho decente e crescimento econômico', 'Consultoria gratuita para quem tem um pequeno negócio.'),
+    ('#FD6925', 'Indústria, inovação e infraestrutura', 'Um site simples para uma ONG mostrar o que faz.'),
+    ('#DD1367', 'Redução das desigualdades', 'Mutirão de currículos para quem busca o primeiro emprego.'),
+    ('#FD9D24', 'Cidades e comunidades sustentáveis', 'Mapear com os moradores os problemas do bairro.'),
+    ('#BF8B2E', 'Consumo e produção responsáveis', 'Feira de trocas e oficina de reaproveitamento.'),
+    ('#3F7E44', 'Ação contra a mudança global do clima', 'Campanha de coleta seletiva e reciclagem.'),
+    ('#0A97D9', 'Vida na água', 'Limpeza e conscientização sobre rios e córregos da cidade.'),
+    ('#56C02B', 'Vida terrestre', 'Plantio de árvores e cuidado com as áreas verdes.'),
+    ('#00689D', 'Paz, justiça e instituições eficazes', 'Plantão de orientação sobre direitos do cidadão.'),
+    ('#19486A', 'Parcerias e meios de implementação', 'Um projeto feito junto com uma ONG, uma empresa e a prefeitura.'),
+]
+
+
+def roda_ods():
+    import math
+    cx = cy = 170
+    r_fora, r_dentro, folga = 166, 98, 1.1
+    fatias = []
+    passo = 360 / len(ODS)
+    for k, (cor, nome, ideia) in enumerate(ODS):
+        a0 = math.radians(-90 + k * passo + folga / 2)
+        a1 = math.radians(-90 + (k + 1) * passo - folga / 2)
+        meio = (a0 + a1) / 2
+        p = lambda r, a: (round(cx + r * math.cos(a), 2), round(cy + r * math.sin(a), 2))
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = p(r_fora, a0), p(r_fora, a1), p(r_dentro, a1), p(r_dentro, a0)
+        caminho = f'M{x0} {y0}A{r_fora} {r_fora} 0 0 1 {x1} {y1}L{x2} {y2}A{r_dentro} {r_dentro} 0 0 0 {x3} {y3}Z'
+        tx, ty = p((r_fora + r_dentro) / 2, meio)
+        dx, dy = round(math.cos(meio) * 9, 2), round(math.sin(meio) * 9, 2)
+        fatias.append(
+            f'<g class="bv-ods__fatia" role="button" tabindex="0" aria-pressed="false" aria-label="ODS {k + 1}: {nome}" '
+            f'data-n="{k + 1}" data-cor="{cor}" data-nome="{nome}" data-ideia="{ideia}" style="--tx:{dx}px;--ty:{dy}px">'
+            f'<path d="{caminho}" fill="{cor}"/><text x="{tx}" y="{ty}">{k + 1}</text></g>')
+    return f'''    <section class="bv-ods" data-bv-ods aria-labelledby="titulo-ods">
+      <h2 id="titulo-ods">Escolha uma causa</h2>
+      <p>A ONU definiu 17 Objetivos de Desenvolvimento Sustentável, as ODS. Toque numa cor para ver uma ideia de projeto, ou sorteie uma.</p>
+      <div class="bv-ods__roda">
+        <svg viewBox="0 0 340 340">{''.join(fatias)}</svg>
+        <div class="bv-ods__centro" aria-hidden="true"><b data-ods-num>17</b><span data-ods-rotulo>ODS</span></div>
+      </div>
+      <div class="bv-ods__info" aria-live="polite">
+        <span class="bv-ods__tag" data-ods-tag>Toque numa cor</span>
+        <h3 data-ods-nome>Cada cor é uma causa</h3>
+        <p data-ods-ideia>Escolha uma e veja como um projeto da Prática Extensionista poderia ajudar.</p>
+      </div>
+      <button type="button" class="bv-ods__sortear" data-ods-sortear>{I("arrows-clockwise")}Sortear uma causa</button>
+      <small>São só ideias: os projetos de verdade saem no edital de cada semestre.</small>
+    </section>'''
+
+
 # ---------------- UNIDADE 5 ----------------
 def wcard(cor, icone_html, titulo, sub, corpo_html, claro=False):
     return f'''      <div class="bv-wcard{' bv-wcard--claro' if claro else ''}" style="--cor:{cor}" aria-expanded="false">
@@ -797,7 +938,7 @@ def u5():
         wcard('#0b2470', ic('gift'), 'Meus benefícios', 'Tudo num lugar só', f'<p>Atestado de matrícula, carteirinha digital e descontos para estudantes, na página Meus benefícios do Aluno Online.</p>{link_ext(BENEFICIOS, "Abrir Meus benefícios")}'),
         wcard('#1f4fc4', ic('file-text'), 'Atestado de matrícula', 'Sai na hora, em PDF', '<p>Fica no botão "Atestado de matrícula", no alto da página Meus benefícios.</p>'),
         wcard('#f3bb13', ic('identification-card'), 'Carteirinha digital', 'Pronta para mostrar no celular', '<p>Sua identificação de estudante. Fica no botão "Carteirinha digital", na página Meus benefícios.</p>', claro=True),
-        wcard('#ffffff', ic('envelope-simple'), 'E-mail e Google Meet', 'RA@escolas.anchieta.br', copiar('RA@escolas.anchieta.br', '@escolas.anchieta.br') + '<p>Mensagens acadêmicas e aulas ao vivo. Senha: a mesma do Portal do Aluno. Use quando um serviço pedir e-mail acadêmico.</p>', claro=True),
+        wcard('#ffffff', ic('envelope-simple'), 'E-mail e Google Meet', 'RA@escolas.anchieta.br', copiar('RA@escolas.anchieta.br', '@escolas.anchieta.br') + '<p>Mensagens acadêmicas e aulas ao vivo. Senha: a mesma do AVA. Use quando um serviço pedir e-mail acadêmico.</p>', claro=True),
         wcard('#243a5e', marca('microsoft-icone.png', 'Microsoft'), 'Microsoft 365', 'RA@edu.anchieta.br', copiar('RA@edu.anchieta.br', '@edu.anchieta.br') + '<p>Word, Excel, PowerPoint e OneDrive, incluídos. Senha: a mesma do AVA.</p>'),
         wcard('#191919', marca('notion.svg', 'Notion'), 'Notion e Figma', 'Com o e-mail do UniAnchieta', '<p>O Notion organiza anotações, tarefas e trabalhos em grupo. O Figma cria designs e protótipos. Os dois aceitam o seu e-mail do UniAnchieta.</p>'),
         wcard('#1db954', marca('spotify.svg', 'Spotify'), 'Spotify e YouTube', 'Planos com desconto', '<p>Spotify Premium Universitário e YouTube Premium Estudante: música e vídeo sem anúncios, com preço de estudante. Ative direto no site de cada um.</p>', claro=True),
@@ -812,7 +953,7 @@ def u5():
     <div class="bv-carteira-lado">
       <span class="bv-carteira-lado__dica">{I("hand-heart")}Toque num cartão para abrir</span>
       <h2>Sua carteira de estudante</h2>
-      <p>Oito benefícios que já são seus. Os e-mails institucionais começam com o seu RA (número de matrícula) e já estão ativos para alunos matriculados.</p>
+      <p>Oito benefícios que já são seus. Os e-mails institucionais começam com o seu RA e já estão ativos para alunos matriculados.</p>
       <p>Quando um serviço pedir e-mail acadêmico, use o <strong>RA@escolas.anchieta.br</strong>.</p>
       <div class="bv-botoes">{link_ext(BENEFICIOS, 'Abrir Meus benefícios')}</div>
     </div>
@@ -824,7 +965,7 @@ def u5():
     quiz = [
         ('mito', 'Horas complementares são opcionais.', 'São obrigatórias: sem a carga horária completa até o último período, você não cola grau. A carga varia conforme o curso.'),
         ('verdade', 'Palestra, congresso, visita técnica e curso livre podem contar.', 'Eventos e cursos também valem. A lista do que é aceito está no FAQ acadêmico, no site do UniAnchieta.'),
-        ('mito', 'Todo curso exige a mesma quantidade de horas complementares.', 'A carga varia conforme o curso. Você entrega as horas todo semestre, pelo Portal do Aluno, no prazo do Calendário Acadêmico.'),
+        ('mito', 'Todo curso exige a mesma quantidade de horas complementares.', 'A carga varia conforme o curso. Você entrega as horas todo semestre, pelo Aluno Online, no prazo do Calendário Acadêmico.'),
         ('verdade', 'Perdeu o prazo? Dá para enviar no começo do semestre seguinte.', 'Sim, se ainda faltam semestres. No último período, perder o prazo faz as horas virarem DP (dependência).'),
     ]
     qs = '\n'.join(f'''      <div class="bv-q" data-certo="{c}">
@@ -856,7 +997,7 @@ def u5():
   </section>''',
         f'''  <section class="bv-selo-horas" aria-labelledby="titulo-english">
     <span class="bv-selo-horas__selo" aria-hidden="true"><span>+5h</span></span>
-    <div style="display:grid;gap:4px"><h3 id="titulo-english">Oficinas The English Lab</h3><p>Oficinas de inglês ao vivo, com temas do dia a dia. Cada uma vale <strong style="color:#fff">5 horas complementares</strong>. As datas saem no "Fique Atento!" da página inicial do AVA.</p></div>
+    <div style="display:grid;gap:4px"><h3 id="titulo-english">Oficinas The English Lab</h3><p>Oficinas de inglês ao vivo, com temas do dia a dia. Cada uma vale <strong>5 horas complementares</strong>. As datas saem no "Fique Atento!" da página inicial do AVA.</p></div>
   </section>''',
         rodape('u5t3', 'Próximo: O que é a Prática Extensionista'),
     ])
@@ -866,7 +1007,7 @@ def u5():
 
     trilha = [
         ('Início do semestre', 'Edital de projetos', 'Sai a lista de projetos disponíveis. Funciona como um cardápio: todo semestre você escolhe.'),
-        ('Inscrição', 'Escolha o seu', 'Cada projeto tem uma carga, como 40, 60 ou 80 horas. Veja no sistema quantas horas você precisa no total.'),
+        ('Inscrição', 'Escolha seu projeto', 'Cada projeto tem uma carga, como 40, 60 ou 80 horas. Veja no sistema quantas horas você precisa no total.'),
         ('Durante o projeto', 'Sozinho ou em grupo', 'Grupos de até 8 pessoas. Na entrega, informe o RA de cada participante.'),
         ('No prazo', 'Entregue pelo sistema', 'Até a data do Calendário Acadêmico. Depois do prazo, o sistema fecha e a entrega fica para o semestre seguinte.'),
         ('Até o fim do curso', 'Complete suas horas', 'Com o total cumprido, você pode colar grau. Sem ele, fica em DP (dependência).'),
@@ -889,17 +1030,7 @@ def u5():
 {itens_trilha}
       </ol>
     </section>
-    <section class="bv-horas bv-horas--vazio" data-bv-horas aria-labelledby="titulo-horas-pe">
-      <h2 id="titulo-horas-pe">Monte suas horas</h2>
-      <p>Toque nos projetos para ver como as horas somam, semestre a semestre.</p>
-      <div class="bv-horas__barra" aria-hidden="true"><span class="bv-horas__vazio">Nenhum projeto ainda</span></div>
-      <div class="bv-horas__botoes">
-        <button type="button" data-mais="40">+ 40h</button><button type="button" data-mais="60">+ 60h</button><button type="button" data-mais="80">+ 80h</button>
-        <button type="button" data-zerar>Recomeçar</button>
-        <span class="bv-horas__total"><span data-total>0</span>h</span>
-      </div>
-      <small>É só uma simulação: o total de horas depende do seu curso e aparece no sistema.</small>
-    </section>
+''' + roda_ods() + '''
   </div>''',
         f'''  <section class="bv-secao" aria-labelledby="titulo-onde">
     <h2 id="titulo-onde">Onde acompanhar e tirar dúvidas</h2>
@@ -908,10 +1039,10 @@ def u5():
         <div><strong>Acompanhe suas horas</strong>{caminho("Tela inicial", "Mais", "Prática Extensionista")}</div>
         <div><strong>Tire dúvidas com o tutor</strong><span class="bv-pequeno">Toque no ícone de casa e depois em {caminho("Sobre a Prática Extensionista", "Fale com o Tutor")}</span></div>
       </div></div>
-      <div class="bv-tela-mini"><div class="bv-tela-mini__barra"><i></i><i></i><i></i>Portal Acadêmico</div><div class="bv-tela-mini__corpo">
+      <div class="bv-tela-mini"><div class="bv-tela-mini__barra"><i></i><i></i><i></i>Aluno Online</div><div class="bv-tela-mini__corpo">
         <div><strong>Acompanhe suas horas</strong>{caminho("Menu lateral", "Prática Extensionista")}</div>
         <div><strong>Tire dúvidas com o tutor</strong><span class="bv-pequeno">Na mesma tela: {caminho("Sobre a Prática Extensionista", "Fale com o Tutor")}</span></div>
-        <a class="bv-link-acao" href="https://ng.anchieta.br/aluno-online" target="_blank" rel="noopener">Abrir o Portal Acadêmico{I("arrow-square-out")}</a>
+        <a class="bv-link-acao" href="https://ng.anchieta.br/aluno-online" target="_blank" rel="noopener">Abrir o Aluno Online{I("arrow-square-out")}</a>
       </div></div>
     </div>
   </section>''',

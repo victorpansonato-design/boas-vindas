@@ -41,6 +41,14 @@ Leia também, conforme a tarefa:
 - Sempre no masculino: "o UniAnchieta", "do UniAnchieta", "no UniAnchieta", "Bem-vindo(a) ao UniAnchieta". Nunca "a/da/na UniAnchieta".
 - A modalidade se chama **Híbrido** (não "semipresencial").
 
+**Nomes fixos (decisão de 01/12/2026)**
+- Portal: sempre **Aluno Online** (nunca "Portal do Aluno" nem "Portal Acadêmico").
+- Senha: é **uma só** para AVA, app, Aluno Online e os dois e-mails. Explique isso uma vez (tópico do app) e, no resto, diga "a mesma senha do AVA".
+- Assistente: sempre **Ana** (na primeira menção do tópico pode vir "a Ana, a Assistente Virtual").
+- RA: explique "(número de matrícula)" só na primeira vez do curso (Onde pedir ajuda). Depois, só "RA".
+- "Tenha RA e CPF por perto": só no atendimento presencial (Secretaria).
+- Sem tempo estimado no topo dos tópicos.
+
 **Canais oficiais (não invente outros)**
 - Atendimento de todas as modalidades: **Assistente Virtual**, que se chama **Ana** ("Ana, assistente do Grupo Anchieta"), no App Grupo Anchieta ou no Aluno Online (ícone no canto inferior direito). Ela aciona a equipe humana quando precisa. Equipe: seg. a sex., 8h às 21h30; sáb., 8h às 13h.
 - Não existe WhatsApp nem e-mail de atendimento ao aluno. Não cite coordenador de curso: dúvida de conteúdo é com o professor (ou Tutor On-line nas disciplinas digitais).

@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const nav = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
+const p = await nav.newPage();
+await p.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1' });
+await p.goto('http://127.0.0.1:5180/conteudo/u5-beneficios/04-pratica-extensionista.html', { waitUntil: 'networkidle0' });
+const el = await p.$('.bv-ods'); await el.scrollIntoView(); await espera(600);
+await (await p.$$('.bv-ods__fatia'))[3].tap(); await espera(700);
+await el.screenshot({ path: 'capturas/topicos/i-ods-toque.png' });
+await p.tap('[data-ods-sortear]'); await espera(6000);
+console.log(await p.$eval('[data-ods-tag]', (e) => e.textContent), '|', await p.$eval('[data-ods-ideia]', (e) => e.textContent));
+await nav.close();

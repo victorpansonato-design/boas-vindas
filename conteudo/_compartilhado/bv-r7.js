@@ -143,14 +143,29 @@
       chips.forEach(function (c, k) { c.setAttribute('aria-pressed', k === i); });
       painel.innerHTML = pontos[i].querySelector('template').innerHTML;
       if (!reduzir && painel.animate) painel.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
+      var px = (parseFloat(pontos[i].style.left) || 0) / 100, py = (parseFloat(pontos[i].style.top) || 0) / 100;
       if (folha) {
         // celular: a folha sobe por baixo; se o ponto fica na metade de baixo da tela, ela desce do topo
-        var y = parseFloat(pontos[i].style.top) || 0;
-        folha.setAttribute('data-lado', y > 55 ? 'topo' : 'base');
-        folha.innerHTML = '<span class="bv-app__folha-n">' + (i + 1) + '</span>' + painel.innerHTML;
+        folha.setAttribute('data-lado', py > 0.55 ? 'topo' : 'base');
+        folha.innerHTML = '<span class="bv-app__lupa"></span><span class="bv-app__folha-n">' + (i + 1) + '</span>' + painel.innerHTML;
         folha.classList.remove('bv-aberta'); void folha.offsetWidth; folha.classList.add('bv-aberta');
       }
+      // lupa: o pedaço da tela em volta do ponto, ampliado (o print fica legível no celular)
+      painel.insertAdjacentHTML('afterbegin', '<span class="bv-app__lupa"></span>');
+      var foco = (pontos[i].getAttribute('data-lupa') || '').split(',');
+      $all('.bv-app__lupa', app).forEach(function (l) { lupa(l, parseFloat(foco[0]) || px, parseFloat(foco[1]) || py); });
       avisar();
+    }
+    var foto = app.querySelector('.bv-app__celular > img');
+    function lupa(l, px, py) {
+      var W = l.clientWidth, H = l.clientHeight;
+      if (!W || !foto) return;
+      var iw = Math.min(W * 1.5, 620), ih = iw * (foto.naturalHeight || 1173) / (foto.naturalWidth || 540);
+      var bx = Math.min(0, Math.max(W - iw, W / 2 - px * iw));
+      var by = Math.min(0, Math.max(H - ih, H / 2 - py * ih));
+      l.style.backgroundImage = 'url("' + foto.currentSrc + '")';
+      l.style.backgroundSize = iw + 'px ' + ih + 'px';
+      l.style.backgroundPosition = bx + 'px ' + by + 'px';
     }
     pontos.forEach(function (p, i) { p.addEventListener('click', function () { ir(i); }); });
     chips.forEach(function (c, i) { c.addEventListener('click', function () { ir(i); }); });
@@ -162,7 +177,7 @@
     var slides = $all('.bv-story', st);
     var barras = st.querySelector('.bv-stories__barras');
     var bolhas = $all('.bv-stories__bolhas button', st.closest('section') || st);
-    var TEMPO = 7000, i = 0, inicio = 0, pausado = false, rodando = false, decorrido = 0, raf = null;
+    var TEMPO = 11000, i = 0, inicio = 0, pausado = false, rodando = false, decorrido = 0, raf = null;
     barras.innerHTML = slides.map(function () { return '<span><i></i></span>'; }).join('');
     var fills = $all('i', barras);
     function pintar(k) { fills.forEach(function (f, n) { f.style.width = n < i ? '100%' : n > i ? '0%' : (k * 100) + '%'; }); }

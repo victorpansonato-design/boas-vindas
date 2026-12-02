@@ -63,7 +63,7 @@
   }
 
   /* ---------- Elementos que se montam ao aparecer (semana, planta, impressora) ---------- */
-  $all('.bv-expediente, .bv-planta, .bv-impressora').forEach(function (el) {
+  $all('.bv-expediente, .bv-planta, .bv-impressora, .bv-regra').forEach(function (el) {
     if (reduzir) return;
     el.classList.add('bv-espera');
     aoVer(el, function () { setTimeout(function () { el.classList.add('bv-ver'); }, 120); }, 0.35);
@@ -225,4 +225,68 @@
   var estilo = doc.createElement('style');
   estilo.textContent = '@media (min-width: 720px) { .bv-q__prox { display: none !important; } }';
   doc.head.appendChild(estilo);
+})();
+
+/* ---------- Prática · roda das ODS: toque numa cor ou sorteie ---------- */
+(function () {
+  'use strict';
+  var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bv-ods]'), function (ods) {
+    var fatias = Array.prototype.slice.call(ods.querySelectorAll('.bv-ods__fatia'));
+    var q = function (s) { return ods.querySelector(s); };
+    var girando = false;
+    function escolher(k, silencioso) {
+      var f = fatias[k], cor = f.getAttribute('data-cor');
+      fatias.forEach(function (x, n) { x.setAttribute('aria-pressed', n === k); });
+      ods.classList.add('bv-ods--escolheu');
+      ods.style.setProperty('--cor', cor);
+      q('[data-ods-num]').textContent = f.getAttribute('data-n');
+      if (silencioso) return;
+      q('[data-ods-tag]').textContent = 'ODS ' + f.getAttribute('data-n');
+      q('[data-ods-nome]').textContent = f.getAttribute('data-nome');
+      q('[data-ods-ideia]').textContent = 'Ideia de projeto: ' + f.getAttribute('data-ideia');
+      if (navigator.vibrate && window.matchMedia('(max-width: 719px)').matches) { try { navigator.vibrate(10); } catch (e) { /* sem vibração */ } }
+    }
+    fatias.forEach(function (f, k) {
+      f.addEventListener('click', function () { if (!girando) escolher(k); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!girando) escolher(k); } });
+    });
+    // sorteio: a luz corre pela roda, desacelera e para numa causa
+    q('[data-ods-sortear]').addEventListener('click', function () {
+      if (girando) return;
+      var alvo = Math.floor(Math.random() * fatias.length);
+      if (reduzir) { escolher(alvo); return; }
+      girando = true; ods.classList.add('bv-ods--girando');
+      var atual = fatias.findIndex(function (x) { return x.getAttribute('aria-pressed') === 'true'; });
+      var inicio = atual < 0 ? 0 : atual;
+      var total = fatias.length * 2 + ((alvo - inicio + fatias.length) % fatias.length);
+      var passo = 0, k = inicio;
+      (function girar() {
+        k = (k + 1) % fatias.length; passo++;
+        if (passo >= total) { escolher(alvo); girando = false; ods.classList.remove('bv-ods--girando'); return; }
+        escolher(k, true);
+        setTimeout(girar, 40 + Math.pow(passo / total, 3) * 260);
+      })();
+    });
+  });
+})();
+
+/* ---------- Ajuda · rotas no celular: toque numa dúvida para ver o caminho ---------- */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.matchMedia('(max-width: 719px)').matches) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.bv-rota'), function (r, k) {
+    var se = r.querySelector('.bv-rota__se');
+    se.setAttribute('role', 'button');
+    se.setAttribute('tabindex', '0');
+    se.setAttribute('aria-expanded', 'false');
+    function alternar() {
+      var aberta = r.classList.toggle('bv-rota--aberta');
+      se.setAttribute('aria-expanded', aberta);
+      window.dispatchEvent(new Event('resize'));
+    }
+    se.addEventListener('click', alternar);
+    se.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } });
+    if (k === 0) alternar(); // a primeira já vem aberta, para mostrar como funciona
+  });
 })();

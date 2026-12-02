@@ -7,7 +7,7 @@ Na primeira vez que o termo aparecer em um tópico, use a explicação entre par
 | AVA | "AVA (o ambiente on-line onde ficam suas disciplinas)" | É onde o aluno está lendo. Pode ser "aqui no AVA". |
 | RA | "RA (seu número de matrícula)" | Login do Google Meet: RA@escolas.anchieta.br |
 | Aluno Online / Portal do Aluno | "Aluno Online (o portal do aluno, onde ficam boletos, contrato e documentos)" | https://app.anchieta.br/aluno-online/inicio · contratos: /aluno-online/contratos · documentos: /aluno-online/solicitacao-servicos |
-| App Grupo Anchieta | "App Grupo Anchieta (o aplicativo do aluno)" | Horários (barra de baixo), Cobranças e Boletos (tela inicial), Assistente Virtual (canto inferior direito), Prática Extensionista (Mais) |
+| App Grupo Anchieta | "App Grupo Anchieta (o aplicativo do aluno)" | Horários (barra de baixo), Cobranças a Pagar (tela inicial; mesmo nome no Aluno Online), Assistente Virtual (canto inferior direito), Prática Extensionista (Mais) |
 | Assistente Virtual | "Assistente Virtual (o atendimento no app e no Aluno Online)" | Canal único de atendimento |
 | Meus benefícios | "Meus benefícios (página com atestado, carteirinha e descontos)" | https://aluno-online-cx.vercel.app/beneficios |
 | Solicitação de serviços | "Solicitação de serviços (no Aluno Online, para pedir documentos)" | https://app.anchieta.br/aluno-online/solicitacao-servicos |

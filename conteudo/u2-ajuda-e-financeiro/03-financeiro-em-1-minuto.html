@@ -13,7 +13,7 @@
   <header class="bv-heroi">
     <div class="bv-heroi__arte" aria-hidden="true"><div class="bv-heroi__quadro"><img data-bv-arte src="../_compartilhado/img/heroi-u4-financeiro.webp" alt="" loading="eager"><div class="bv-vivo bv-vivo--calendario"></div></div></div>
     <div class="bv-heroi__texto">
-      <p class="bv-contexto"><span>Unidade 2</span><span class="bv-tempo"><svg class="bv-i bv-i--sm bv-i--plano" aria-hidden="true"><use href="../_compartilhado/icones.svg#clock"></use></svg>1 min</span></p>
+      <p class="bv-contexto"><span>Unidade 2</span></p>
       <h1>Seu financeiro sem surpresas</h1>
       <p>Boletos, bolsa, reajuste e atendimento em 4 stories.</p>
     </div>
@@ -24,16 +24,41 @@
       <h2>Seu financeiro em 4 stories</h2>
       <p class="bv-apoio">Toque nas bolinhas para escolher um assunto, ou nas laterais da tela para avançar e voltar. Segure para pausar.</p>
       <div class="bv-stories__bolhas" style="justify-content:flex-start" data-bolhas-externas><button type="button"><span><i><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#receipt"></use></svg></i></span>Boletos</button><button type="button"><span><i><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#tag"></use></svg></i></span>Bolsas</button><button type="button"><span><i><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#calendar-check"></use></svg></i></span>Reajuste</button><button type="button"><span><i><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#headset"></use></svg></i></span>Dúvidas</button></div>
-      <div class="bv-aviso" style="margin-top:8px"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#identification-card"></use></svg><p>Ao pedir atendimento, tenha seu <strong>RA</strong> (número de matrícula) e seu <strong>CPF</strong> por perto.</p></div>
     </div>
     <div class="bv-stories" data-bv-stories>
       <div class="bv-stories__tela" tabindex="0" aria-label="Stories do financeiro. Use as setas do teclado para avançar e voltar.">
         <div class="bv-stories__barras" aria-hidden="true"></div>
         <span class="bv-stories__toque" aria-hidden="true"><i></i>Toque para avançar</span>
-        <section class="bv-story bv-story--a" aria-label="Boletos"><div class="bv-story__arte" aria-hidden="true"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#receipt"></use></svg></div><small>1 de 4 · Boletos</small><h3>Onde ficam seus boletos</h3><p>No app, em <span class="bv-caminho"><span>Cobranças a Pagar</span></span>. No Aluno Online, em <span class="bv-caminho"><span>Cobranças e Boletos</span></span>. Lá você vê valores e vencimentos, paga e pode mudar o dia de vencimento padrão.</p><a class="bv-botao" href="https://app.anchieta.br/aluno-online/inicio" target="_blank" rel="noopener"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg>Abrir o Aluno Online</a></section>
-        <section class="bv-story bv-story--b" aria-label="Bolsas"><div class="bv-story__arte" aria-hidden="true"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#tag"></use></svg></div><small>2 de 4 · Bolsas</small><h3>Sua bolsa ou seu desconto</h3><p>As condições estão no seu contrato. No app, toque em <span class="bv-caminho"><span>Contratos</span></span>, na tela inicial.</p><a class="bv-botao" href="https://app.anchieta.br/aluno-online/contratos" target="_blank" rel="noopener"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg>Ver meu contrato</a></section>
-        <section class="bv-story bv-story--c" aria-label="Reajuste"><div class="bv-story__arte" aria-hidden="true"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#calendar-check"></use></svg></div><small>3 de 4 · Reajuste</small><h3>Reajuste: só em janeiro</h3><p>O valor é reajustado <strong>uma vez por ano, sempre em janeiro</strong>, em todas as modalidades. O índice está no seu contrato.</p><a class="bv-botao" href="https://app.anchieta.br/aluno-online/contratos" target="_blank" rel="noopener"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg>Ver meu contrato</a></section>
-        <section class="bv-story bv-story--d" aria-label="Dúvidas"><div class="bv-story__arte" aria-hidden="true"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#headset"></use></svg></div><small>4 de 4 · Dúvidas</small><h3>Ficou alguma dúvida?</h3><p>Fale com a Assistente Virtual, no canto inferior direito do app. Tenha seu RA e seu CPF por perto.</p></section>
+        <section class="bv-story bv-story--a" aria-label="Boletos"><div class="bv-story__arte" aria-hidden="true"><div class="bv-cob">
+          <div class="bv-cob__topo"><i class="bv-cob__voltar"></i><b>Financeiro</b><span class="bv-cob__eu"></span></div>
+          <p class="bv-cob__titulo">Cobranças em aberto</p>
+          <div class="bv-cob__card">
+            <div class="bv-cob__linha"><i class="bv-cob__check"></i><b>Mensalidade</b></div>
+            <span class="bv-cob__dado">Vence em <span class="bv-borrado">00/00/0000</span></span>
+            <span class="bv-cob__dado">Código <span class="bv-borrado">0000000</span></span>
+            <div class="bv-cob__rodape"><b class="bv-cob__valor">R$ <span class="bv-borrado">000,00</span></b><span class="bv-cob__pagar"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#wallet"></use></svg>Pagar</span></div>
+          </div>
+          <p class="bv-cob__titulo">Meses do ano</p>
+          <div class="bv-cob__meses"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="bv-cob__mes--vence"></i></div>
+        </div></div><small>1 de 4 · Boletos</small><h3>Onde ficam seus boletos</h3><p>No app e no Aluno Online, em <span class="bv-caminho"><span>Cobranças a Pagar</span></span>. Lá você vê valores e vencimentos, paga e pode mudar o dia de vencimento padrão.</p><a class="bv-botao" href="https://app.anchieta.br/aluno-online/inicio" target="_blank" rel="noopener"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg>Abrir o Aluno Online</a></section>
+        <section class="bv-story bv-story--b" aria-label="Bolsas"><div class="bv-story__arte" aria-hidden="true"><div class="bv-contrato">
+          <div class="bv-contrato__topo"><b>Grupo<br>Anchieta</b><span><i class="" style="--w:92%"></i><i class="" style="--w:100%"></i></span></div>
+          <div class="bv-contrato__campos"><i class="" style="--w:92%"></i><i class="" style="--w:100%"></i><i class="" style="--w:84%"></i><i class="" style="--w:96%"></i></div>
+          <div class="bv-contrato__quadro"><span>Curso <span class="bv-borrado">Bacharelado</span></span><span>Modalidade <span class="bv-borrado">Presencial</span></span></div>
+          <p class="bv-contrato__bolsa"><mark>Bolsa de estudos: <span class="bv-borrado">00</span>%</mark></p>
+          <div class="bv-contrato__campos"><i class="" style="--w:92%"></i><i class="" style="--w:100%"></i><i class="" style="--w:84%"></i></div>
+          <svg class="bv-contrato__assina" viewBox="0 0 120 30"><path d="M4 22c10-14 16-16 18-8s-6 10 0 4 12-18 16-10-4 14 4 8 10-12 16-6 6 8 14 2 14-8 22-4" fill="none" stroke="#133a9e" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div></div><small>2 de 4 · Bolsas</small><h3>Sua bolsa ou seu desconto</h3><p>As condições estão no seu contrato. No app, toque em <span class="bv-caminho"><span>Contratos</span></span>, na tela inicial.</p><a class="bv-botao" href="https://app.anchieta.br/aluno-online/contratos" target="_blank" rel="noopener"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg>Ver meu contrato</a></section>
+        <section class="bv-story bv-story--c" aria-label="Reajuste"><div class="bv-story__arte" aria-hidden="true"><div class="bv-folhinha">
+          <div class="bv-folhinha__pagina bv-folhinha__pagina--atras"><small>janeiro</small><b>JAN</b></div>
+          <div class="bv-folhinha__pagina bv-folhinha__pagina--vira"><small>dezembro</small><b>DEZ</b></div>
+          <span class="bv-folhinha__selo">1x por ano</span>
+        </div></div><small>3 de 4 · Reajuste</small><h3>Reajuste: só em janeiro</h3><p>O valor é reajustado <strong>uma vez por ano, sempre em janeiro</strong>, em todas as modalidades. O índice está no seu contrato.</p><a class="bv-botao" href="https://app.anchieta.br/aluno-online/contratos" target="_blank" rel="noopener"><svg class="bv-i" aria-hidden="true"><use href="../_compartilhado/icones.svg#arrow-square-out"></use></svg>Ver meu contrato</a></section>
+        <section class="bv-story bv-story--d" aria-label="Dúvidas"><div class="bv-story__arte" aria-hidden="true"><div class="bv-story-ana">
+          <span class="bv-story-ana__onda"></span>
+          <img src="../_compartilhado/img/assistente-ana.webp" alt="">
+          <span class="bv-story-ana__balao">Como posso ajudar?</span>
+        </div></div><small>4 de 4 · Dúvidas</small><h3>Ficou alguma dúvida?</h3><p>Fale com a Ana, a Assistente Virtual. Ela fica no canto inferior direito do app e do Aluno Online.</p></section>
       </div>
     </div>
   </section>
